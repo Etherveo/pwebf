@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // QR Code pembayaran client-side (dengan fallback teks server)
+    // QR Code pembayaran client-side (dengan fallback teks server & tombol unduh PNG)
     document.querySelectorAll('[data-qr-url]').forEach((slot) => {
         const url = slot.getAttribute('data-qr-url');
         const img = slot.querySelector('img.qr-image');
@@ -58,6 +58,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 img.hidden = false;
                 const fallback = slot.querySelector('.qr-fallback');
                 if (fallback) fallback.hidden = true;
+                const section = slot.closest('.pay-qr-section') || slot;
+                section.querySelectorAll('[data-qr-download]').forEach((dl) => {
+                    dl.setAttribute('href', dataUrl);
+                    dl.hidden = false;
+                });
             })
             .catch(() => {
                 // Fallback teks server tetap tampil

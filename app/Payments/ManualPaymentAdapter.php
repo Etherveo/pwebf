@@ -6,28 +6,38 @@ use App\Models\Order;
 use App\Models\Payment;
 use App\Services\PaymentCallbackHandler;
 use App\Services\PaymentStateMachine;
+use App\Services\QrisDynamicService;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
-// Adapter pembayaran netral sementara sebelum integrasi ke gateway riil
-// (Midtrans / Xendit / Tripay / Duitku). Instruksi dibangun dari kode referensi
-// lokal & masa berlaku pesanan, sementara verifikasi callback tetap melalui
-// endpoint webhook bertanda tangan.
+// Adapter pembayaran lokal yang membangkitkan QRIS Dinamis (EMVCo Tag 54 + CRC16)
+// untuk metode bertipe QR serta nomor referensi Virtual Account untuk metode VA,
+// dengan dukungan verifikasi callback melalui endpoint webhook bertanda tangan.
 class ManualPaymentAdapter implements PaymentAdapter
 {
     public function __construct(
         private readonly PaymentCallbackHandler $handler,
         private readonly PaymentStateMachine $stateMachine,
+        private readonly QrisDynamicService $qris = new QrisDynamicService,
     ) {}
 
     public function createPayment(Order $order, string $method, Payment $payment): PaymentInstruction
     {
+        $isVa = ctype_digit($payment->reference_code)
+            || (config("payment.methods.{$method}.kind") === 'va');
+
+        $qrPayload = null;
+        if (! $isVa && (int) $payment->amount_idr > 0) {
+            $generated = $this->qris->generateForAmount((int) $payment->amount_idr);
+            $qrPayload = new QrPayload('raw', $generated['qr_string']);
+        }
+
         return new PaymentInstruction(
             paymentId: $payment->id,
             referenceCode: $payment->reference_code,
-            qr: null,
-            vaNumber: ctype_digit($payment->reference_code) ? $payment->reference_code : null,
+            qr: $qrPayload,
+            vaNumber: $isVa ? $payment->reference_code : null,
             paymentToken: $payment->payment_token,
             expiresAt: $payment->expires_at->toImmutable(),
         );

@@ -72,7 +72,14 @@
                             </div>
                         </div>
 
-                        @if ($payment->qr_url)
+                        @if ($instruction->qr?->type === 'raw')
+                            @include('payments.qris._card', [
+                                'order' => $order,
+                                'payment' => $payment,
+                                'instruction' => $instruction,
+                                'qrisMeta' => $qrisMeta ?? null,
+                            ])
+                        @elseif ($payment->qr_url)
                             <div class="pay-qr-section">
                                 <h3 class="pay-sub-heading">Kode QR</h3>
                                 <div class="qr-large pay-qr-frame" data-qr-url="{{ $payment->qr_url }}">

@@ -2,6 +2,7 @@
 
 namespace App\Payments;
 
+use App\Payments\Qris\QrisPaymentAdapter;
 use LogicException;
 
 // Registry provider & driver pembayaran yang didukung aplikasi.
@@ -11,11 +12,13 @@ class ProviderRegistry
     /** @var array<string, class-string<PaymentAdapter>> */
     public const DRIVERS = [
         'manual' => ManualPaymentAdapter::class,
+        'qris' => QrisPaymentAdapter::class,
     ];
 
     /** @var array<string, class-string<PaymentAdapter>> */
     public const PROVIDERS = [
         'manual' => ManualPaymentAdapter::class,
+        'qris' => QrisPaymentAdapter::class,
     ];
 
     public static function isKnownProvider(string $provider): bool

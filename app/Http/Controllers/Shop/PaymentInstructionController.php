@@ -55,12 +55,14 @@ class PaymentInstructionController extends Controller
 
         $instruction = $this->payments->instructionFor($payment);
         $method = $this->payments->method($payment->payment_method);
+        $qrisMeta = $this->payments->qrisMetadataFor($payment);
 
         return view('payments.instruction-show', [
             'order' => $found,
             'payment' => $payment,
             'instruction' => $instruction,
             'method' => $method,
+            'qrisMeta' => $qrisMeta,
             'expiresAtIso' => $payment->expires_at->toIso8601String(),
             'serverNowIso' => now()->toIso8601String(),
             'isLoopback' => $this->isLoopbackAppUrl(),

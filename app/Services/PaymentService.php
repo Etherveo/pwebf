@@ -21,6 +21,7 @@ class PaymentService
     public function __construct(
         private readonly PaymentStateMachine $stateMachine,
         private readonly PaymentAdapter $adapter,
+        private readonly QrisDynamicService $qris = new QrisDynamicService,
     ) {}
 
     // PAY-01: the active method catalog, from config/payment.php.
@@ -103,7 +104,16 @@ class PaymentService
 
         $instruction = $this->adapter->createPayment($order, $methodCode, $payment);
 
-        $payment->update(['qr_url' => $instruction->qr?->value]);
+        if ($instruction->qr?->type === 'raw') {
+            $qrisMeta = $this->qris->inspect($instruction->qr->value)->toArray();
+            $payment->update([
+                'qr_string' => $instruction->qr->value,
+                'qr_url' => null,
+                'metadata_json' => $qrisMeta,
+            ]);
+        } else {
+            $payment->update(['qr_url' => $instruction->qr?->value]);
+        }
 
         return $payment->fresh();
     }
@@ -113,16 +123,32 @@ class PaymentService
         $method = $this->method($payment->payment_method);
         $kind = $method['kind'] ?? 'qr';
 
+        $qr = null;
+        if (is_string($payment->qr_string) && trim($payment->qr_string) !== '') {
+            $qr = new QrPayload('raw', trim($payment->qr_string));
+        } elseif ($payment->qr_url !== null && $payment->qr_url !== '') {
+            $qr = new QrPayload('url', $payment->qr_url);
+        } elseif ($kind === 'qr' && (int) $payment->amount_idr > 0) {
+            $generated = $this->qris->generateForAmount((int) $payment->amount_idr);
+            $qr = new QrPayload('raw', $generated['qr_string']);
+        }
+
         return new PaymentInstruction(
             paymentId: $payment->id,
             referenceCode: $payment->reference_code,
-            qr: $payment->qr_url !== null && $payment->qr_url !== ''
-                ? new QrPayload('url', $payment->qr_url)
-                : null,
+            qr: $qr,
             vaNumber: $kind === 'va' ? $payment->reference_code : null,
             paymentToken: $payment->payment_token,
             expiresAt: $payment->expires_at->toImmutable(),
         );
+    }
+
+    /**
+     * @return array<string, mixed>|null
+     */
+    public function qrisMetadataFor(Payment $payment): ?array
+    {
+        return $this->qris->metadataForPayment($payment);
     }
 
     private function uniqueToken(): string

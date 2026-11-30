@@ -16,6 +16,7 @@ use App\Http\Controllers\Shop\OrderController as ShopOrderController;
 use App\Http\Controllers\Shop\PaymentController as ShopPaymentController;
 use App\Http\Controllers\Shop\PaymentInstructionController;
 use App\Http\Controllers\Shop\ProfileController;
+use App\Http\Controllers\Shop\QrisPayloadController;
 use Illuminate\Support\Facades\Route;
 
 // Public storefront & home
@@ -57,6 +58,7 @@ Route::middleware(['auth:web', 'active', 'role:pembeli', 'no-cache'])->group(fun
     Route::get('/pesanan/{order}/bayar', [PaymentInstructionController::class, 'show'])->name('pesanan.bayar');
     Route::post('/pesanan/{order}/bayar-ulang', [PaymentInstructionController::class, 'repay'])->name('pesanan.bayar-ulang');
     Route::get('/pembayaran/{payment}/status', [PaymentInstructionController::class, 'status'])->name('pembayaran.status');
+    Route::get('/pembayaran/{payment}/qris', [QrisPayloadController::class, 'show'])->name('pembayaran.qris.show');
     Route::post('/pembayaran/{payment}/bukti', [PaymentInstructionController::class, 'uploadProof'])->name('pembayaran.bukti.store');
     Route::get('/pembayaran/{payment}/bukti', [PaymentInstructionController::class, 'viewProof'])->name('pembayaran.bukti.show');
 
