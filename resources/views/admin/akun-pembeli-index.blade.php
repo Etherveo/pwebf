@@ -2,11 +2,9 @@
 
 @section('content')
     <div class="admin-page">
-        <header class="admin-head">
-            <div>
-                <p class="admin-eyebrow">Akun &bull; Akun pembeli</p>
-                <h1 class="admin-title">Akun Pembeli</h1>
-                <p class="admin-subtitle">Kelola daftar dan status aktif akun pembeli.</p>
+        <header class="st-page-head">
+            <div class="st-page-head-group">
+                <h1 class="st-page-title">Akun Pembeli</h1>
             </div>
         </header>
 

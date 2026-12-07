@@ -5,11 +5,9 @@
          Filter GET (cari, kategori, status), tabel, form toggle POST,
          pagination, dan teks asersi tetap sama. --}}
     <div class="admin-page">
-        <header class="admin-head">
-            <div>
-                <p class="admin-eyebrow">Toko &bull; Produk</p>
-                <h1 class="admin-title">Produk</h1>
-                <p class="admin-subtitle">Kelola informasi, status, dan persediaan produk. Tersedia = stok fisik dikurangi dicadangkan.</p>
+        <header class="st-page-head">
+            <div class="st-page-head-group">
+                <h1 class="st-page-title">Produk</h1>
             </div>
             <div class="admin-head-actions">
                 <a class="btn-primary" href="{{ route('admin.produk.create') }}">

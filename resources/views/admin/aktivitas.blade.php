@@ -12,13 +12,9 @@
         ], static fn ($v) => $v !== null && $v !== '');
     @endphp
     <div class="admin-page">
-        <header class="admin-head">
-            <div>
-                <p class="admin-eyebrow">{{ config('store.name') }} &bull; Ringkasan</p>
-                <h1 class="admin-title">Aktivitas Produk</h1>
-                <p class="admin-subtitle">
-                    Counter jumlah dilihat, masuk keranjang, booking, dan pembelian per produk secara real-time.
-                </p>
+        <header class="st-page-head">
+            <div class="st-page-head-group">
+                <h1 class="st-page-title">Aktivitas Produk</h1>
             </div>
             <nav class="analytics-quick" aria-label="Mode tampilan aktivitas">
                 <a href="{{ route('admin.aktivitas', $tabParams) }}" class="btn-secondary analytics-quick-pill" aria-current="true">Rekap Per Produk</a>

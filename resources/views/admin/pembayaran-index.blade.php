@@ -14,11 +14,10 @@
         ];
     @endphp
     <div class="admin-page">
-        <header class="admin-head">
-            <div>
-                <p class="admin-eyebrow">Transaksi &bull; Pembayaran</p>
-                <h1 class="admin-title">Daftar Pembayaran</h1>
-                <p class="admin-subtitle">Seluruh rekaman pembayaran di daftar ini bersifat hanya-baca.</p>
+        <header class="st-page-head">
+            <div class="st-page-head-group">
+                <h1 class="st-page-title">Daftar Pembayaran</h1>
+                <span class="st-count-pill">Hanya-baca</span>
             </div>
             <div class="admin-head-actions">
                 <a class="btn-secondary" href="{{ route('admin.pesanan.index') }}">Kembali ke daftar pesanan</a>

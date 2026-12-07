@@ -9,11 +9,9 @@
             </a>
         </nav>
 
-        <header class="admin-head">
-            <div>
-                <p class="admin-eyebrow">Toko &bull; Produk</p>
-                <h1 class="admin-title">{{ $product ? 'Ubah Produk' : 'Tambah Produk' }}</h1>
-                <p class="admin-subtitle">Lengkapi informasi produk, kondisi, foto, harga, dan status ketersediaan di katalog.</p>
+        <header class="st-page-head">
+            <div class="st-page-head-group">
+                <h1 class="st-page-title">{{ $product ? 'Ubah Produk' : 'Tambah Produk' }}</h1>
             </div>
         </header>
 

@@ -6,16 +6,12 @@
         $perPageOptions = [10, 15, 25, 50];
     @endphp
     <div class="admin-page">
-        <header class="admin-head">
-            <div>
-                <p class="admin-eyebrow">{{ config('store.name') }} &bull; Ringkasan</p>
-                <h1 class="admin-title">Funnel Pembelian</h1>
-                <p class="admin-subtitle">
-                    Alur konversi pembeli dari melihat produk hingga pembayaran selesai
-                    @if ($categoryId !== null)
-                        &bull; Kategori: {{ $categories->firstWhere('id', $categoryId)?->name }}
-                    @endif
-                </p>
+        <header class="st-page-head">
+            <div class="st-page-head-group">
+                <h1 class="st-page-title">Funnel Pembelian</h1>
+                @if ($categoryId !== null)
+                    <span class="st-count-pill">Kategori: {{ $categories->firstWhere('id', $categoryId)?->name }}</span>
+                @endif
             </div>
             <div class="admin-head-actions">
                 <a class="btn-secondary" href="{{ route('admin.dashboard') }}">Dashboard</a>

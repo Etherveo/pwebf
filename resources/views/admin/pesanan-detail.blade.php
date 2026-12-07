@@ -22,11 +22,9 @@
             </a>
         </nav>
 
-        <header class="admin-head">
-            <div>
-                <p class="admin-eyebrow">Transaksi &bull; Pesanan</p>
-                <h1 class="admin-title">Pesanan {{ $order->order_number }}</h1>
-                <p class="admin-subtitle">Rincian item pesanan, linimasa status, pembayaran, dan pemenuhan pesanan.</p>
+        <header class="st-page-head">
+            <div class="st-page-head-group">
+                <h1 class="st-page-title">Pesanan {{ $order->order_number }}</h1>
             </div>
             <div class="admin-head-actions">
                 <span class="status-chip {{ $statusChips[$order->status] ?? 'status-chip-muted' }}">

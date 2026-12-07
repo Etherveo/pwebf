@@ -31,11 +31,9 @@
             </a>
         </nav>
 
-        <header class="admin-head">
-            <div>
-                <p class="admin-eyebrow">Transaksi &bull; Pembayaran</p>
-                <h1 class="admin-title">Detail Pembayaran</h1>
-                <p class="admin-subtitle">Ringkasan pembayaran dan status pesanan terkait.</p>
+        <header class="st-page-head">
+            <div class="st-page-head-group">
+                <h1 class="st-page-title">Detail Pembayaran</h1>
             </div>
             <div class="admin-head-actions">
                 <span class="status-chip {{ $paymentChips[$payment->status] ?? 'status-chip-muted' }}">

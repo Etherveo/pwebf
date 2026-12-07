@@ -11,11 +11,9 @@
             </a>
         </nav>
 
-        <header class="admin-head">
-            <div>
-                <p class="admin-eyebrow">Toko &bull; Kategori produk</p>
-                <h1 class="admin-title">{{ $category ? 'Ubah Kategori' : 'Tambah Kategori' }}</h1>
-                <p class="admin-subtitle">Atur nama kategori untuk mengelompokkan produk di katalog.</p>
+        <header class="st-page-head">
+            <div class="st-page-head-group">
+                <h1 class="st-page-title">{{ $category ? 'Ubah Kategori' : 'Tambah Kategori' }}</h1>
             </div>
         </header>
 

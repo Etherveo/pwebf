@@ -17,11 +17,9 @@
             </a>
         </nav>
 
-        <header class="admin-head">
-            <div>
-                <p class="admin-eyebrow">Toko &bull; Produk</p>
-                <h1 class="admin-title">Atur Stok: {{ $product->name }}</h1>
-                <p class="admin-subtitle">Tetapkan jumlah fisik hasil pemeriksaan persediaan.</p>
+        <header class="st-page-head">
+            <div class="st-page-head-group">
+                <h1 class="st-page-title">Atur Stok: {{ $product->name }}</h1>
             </div>
         </header>
 

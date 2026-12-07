@@ -21,17 +21,12 @@
         ];
     @endphp
     <div class="admin-page">
-        <header class="admin-head">
-            <div>
-                <p class="admin-eyebrow">{{ config('store.name') }} &bull; Ringkasan</p>
-                <h1 class="admin-title">Dashboard Toko</h1>
-                <p class="admin-subtitle">
-                    Ringkasan penjualan ({{ $period['label'] }})
-                    @if (! $period['is_all_time'])
-                        &bull; {{ $period['start_wita']->format('d M Y') }} &ndash; {{ $period['end_wita']->format('d M Y') }} ({{ $tzLabel }})
-                    @endif
-                    dan antrean pesanan aktif.
-                </p>
+        <header class="st-page-head">
+            <div class="st-page-head-group">
+                <h1 class="st-page-title">Dashboard Toko</h1>
+                <span class="st-count-pill">
+                    {{ $period['label'] }}@if (! $period['is_all_time']) &bull; {{ $period['start_wita']->format('d M Y') }} &ndash; {{ $period['end_wita']->format('d M Y') }} ({{ $tzLabel }})@endif
+                </span>
             </div>
             <div class="admin-head-actions">
                 <a class="btn-secondary" href="{{ route('admin.funnel', $filterParams) }}">Funnel Pembelian</a>

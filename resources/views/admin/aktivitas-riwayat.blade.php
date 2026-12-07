@@ -14,13 +14,10 @@
         ], static fn ($v) => $v !== null && $v !== '');
     @endphp
     <div class="admin-page">
-        <header class="admin-head">
-            <div>
-                <p class="admin-eyebrow">{{ config('store.name') }} &bull; Ringkasan</p>
-                <h1 class="admin-title">Riwayat Aktivitas Pembeli</h1>
-                <p class="admin-subtitle">
-                    Catatan aktivitas pembelian secara kronologis ({{ $tzLabel }}), dapat disaring per jenis event, produk, dan tanggal.
-                </p>
+        <header class="st-page-head">
+            <div class="st-page-head-group">
+                <h1 class="st-page-title">Riwayat Aktivitas Pembeli</h1>
+                <span class="st-count-pill">{{ $tzLabel }}</span>
             </div>
             <nav class="analytics-quick" aria-label="Mode tampilan aktivitas">
                 <a href="{{ route('admin.aktivitas', $tabParams) }}" class="btn-secondary analytics-quick-pill">Rekap Per Produk</a>

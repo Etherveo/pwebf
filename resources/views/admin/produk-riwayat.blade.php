@@ -15,11 +15,10 @@
             </a>
         </nav>
 
-        <header class="admin-head">
-            <div>
-                <p class="admin-eyebrow">Toko &bull; Produk</p>
-                <h1 class="admin-title">Riwayat Stok: {{ $product->name }}</h1>
-                <p class="admin-subtitle">Riwayat ini baca-saja dan tidak dapat diubah — setiap perubahan stok menambah satu baris baru.</p>
+        <header class="st-page-head">
+            <div class="st-page-head-group">
+                <h1 class="st-page-title">Riwayat Stok: {{ $product->name }}</h1>
+                <span class="st-count-pill">Baca-saja</span>
             </div>
         </header>
 

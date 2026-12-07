@@ -11,11 +11,9 @@
             </a>
         </nav>
 
-        <header class="admin-head">
-            <div>
-                <p class="admin-eyebrow">Akun &bull; Akun pembeli</p>
-                <h1 class="admin-title">Detail Akun Pembeli</h1>
-                <p class="admin-subtitle">Ringkasan identitas akun pembeli dan pengaturan status aktif.</p>
+        <header class="st-page-head">
+            <div class="st-page-head-group">
+                <h1 class="st-page-title">Detail Akun Pembeli</h1>
             </div>
         </header>
 

@@ -12,11 +12,9 @@
         ];
     @endphp
     <div class="admin-page">
-        <header class="admin-head">
-            <div>
-                <p class="admin-eyebrow">Transaksi &bull; Pesanan</p>
-                <h1 class="admin-title">Pesanan</h1>
-                <p class="admin-subtitle">Daftar pesanan masuk dari pembeli, lengkap dengan filter status dan rentang tanggal.</p>
+        <header class="st-page-head">
+            <div class="st-page-head-group">
+                <h1 class="st-page-title">Pesanan</h1>
             </div>
             <div class="admin-head-actions">
                 <a class="btn-secondary" href="{{ route('admin.pesanan.csv', request()->query()) }}">Ekspor CSV</a>
