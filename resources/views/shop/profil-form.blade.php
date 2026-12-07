@@ -9,12 +9,8 @@
             </a>
         </nav>
 
-        <header class="admin-head">
-            <div>
-                <p class="admin-eyebrow">{{ config('store.name') }} &bull; Akun Pembeli</p>
-                <h1 class="admin-title">Ubah Profil &amp; Alamat</h1>
-                <p class="admin-subtitle">Perbarui informasi biodata dan alamat Anda.</p>
-            </div>
+        <header class="st-page-head">
+            <h1 class="st-page-title">Ubah Profil &amp; Alamat</h1>
         </header>
 
         <div class="buyer-main-stack">

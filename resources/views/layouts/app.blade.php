@@ -3,18 +3,30 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F4F0E8">
     <title>{{ $title ?? config('store.name') }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Sofia+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         @fonts
     @endif
 </head>
-@php($isAdminShell = auth('web')->check() && auth('web')->user()->isAdmin())
-@php($storeBrand = config('store.name'))
-@php($storeMark = config('store.mark'))
-@php($storeLocation = config('store.location'))
-@php($storeTzLabel = config('store.timezone_label'))
+@php
+    $isAdminShell = auth('web')->check() && auth('web')->user()->isAdmin();
+    $storeBrand = config('store.name');
+    $storeMark = config('store.mark');
+    $storeLocation = config('store.location');
+    $storeTzLabel = config('store.timezone_label');
+    $storeWhatsapp = (string) config('store.whatsapp', '6281341406649');
+    $waDigits = preg_replace('/\D+/', '', $storeWhatsapp) ?? '';
+    if (str_starts_with($waDigits, '0')) {
+        $waDigits = '62'.substr($waDigits, 1);
+    }
+@endphp
 <body @class(['has-admin-sidebar' => $isAdminShell])>
+<a href="#main-content" class="skip-link">Lewati ke konten utama</a>
 @if ($isAdminShell)
     <header class="admin-mobile-bar no-print">
         <div class="admin-brand">
@@ -146,7 +158,7 @@
     </header>
     <div class="topbar-backdrop" data-topbar-menu-close hidden></div>
 @endif
-<main>
+<main id="main-content" tabindex="-1">
     @if (session('status'))
         <p class="alert-success">{{ session('status') }}</p>
     @endif
@@ -160,17 +172,31 @@
     @yield('content')
 </main>
 <footer class="site-footer no-print">
-    <div class="site-footer-inner site-footer-row">
-        <p class="site-footer-meta">
-            <strong>{{ $storeBrand }}</strong>{{ $storeLocation ? ' • '.$storeLocation : '' }} &bull; {{ $storeTzLabel }} (Asia/Makassar)
-        </p>
-        @if (! empty(config('store.socials', [])))
-            <div class="site-footer-links" aria-label="Media sosial resmi">
-                @foreach (config('store.socials', []) as $social)
-                    <a class="site-footer-link" href="{{ $social['url'] }}" target="_blank" rel="noopener">{{ $social['platform'] }} {{ $social['handle'] }}</a>
-                @endforeach
+    <div class="site-footer-inner">
+        <div class="site-footer-grid">
+            <div class="site-footer-brand-col">
+                <p class="site-footer-wordmark">{{ $storeBrand }}</p>
+                <p class="site-footer-meta">
+                    {{ $storeLocation ? $storeLocation.' · ' : '' }}{{ $storeTzLabel }} (Asia/Makassar)
+                </p>
             </div>
-        @endif
+            <div class="site-footer-col">
+                <p class="site-footer-heading">Ambil di toko</p>
+                <p class="site-footer-text">{{ config('store.pickup_address') }}</p>
+                <p class="site-footer-meta">{{ config('store.pickup_hours') }}</p>
+            </div>
+            <div class="site-footer-col">
+                <p class="site-footer-heading">Hubungi toko</p>
+                <div class="site-footer-links" aria-label="Kontak dan media sosial resmi">
+                    @if ($waDigits !== '')
+                        <a class="site-footer-link is-wa" href="https://wa.me/{{ $waDigits }}" target="_blank" rel="noopener">WhatsApp {{ $storeWhatsapp }}</a>
+                    @endif
+                    @foreach (config('store.socials', []) as $social)
+                        <a class="site-footer-link" href="{{ $social['url'] }}" target="_blank" rel="noopener">{{ $social['platform'] }} {{ $social['handle'] }}</a>
+                    @endforeach
+                </div>
+            </div>
+        </div>
     </div>
 </footer>
 @if ($isAdminShell)

@@ -2,12 +2,8 @@
 
 @section('content')
     <div class="admin-page">
-        <header class="admin-head">
-            <div>
-                <p class="admin-eyebrow">{{ config('store.name') }} &bull; Akun Pembeli</p>
-                <h1 class="admin-title">Profil Saya</h1>
-                <p class="admin-subtitle">Kelola informasi pribadi dan alamat Anda.</p>
-            </div>
+        <header class="st-page-head">
+            <h1 class="st-page-title">Profil Saya</h1>
             <div class="admin-head-actions">
                 <a class="btn-primary" href="{{ route('profil.edit') }}">Ubah Profil &amp; Alamat</a>
             </div>

@@ -15,12 +15,8 @@
         ];
     @endphp
     <div class="admin-page">
-        <header class="admin-head">
-            <div>
-                <p class="admin-eyebrow">{{ config('store.name') }} &bull; Pesanan</p>
-                <h1 class="admin-title">Pesanan Saya</h1>
-                <p class="admin-subtitle">Pantau status dan buka rincian setiap pesananmu.</p>
-            </div>
+        <header class="st-page-head">
+            <h1 class="st-page-title">Pesanan Saya</h1>
             <div class="admin-head-actions">
                 <a class="btn-secondary" href="{{ route('katalog') }}">Lanjut belanja</a>
             </div>

@@ -1,93 +1,124 @@
-/* Sistem Token Minimalist Warm Cream & Deep Espresso
-   Hierarki permukaan: Canvas (--bg-page #FDF6EE) -> Surface (--bg-surface #FFFDF9) -> Inset (--bg-subtle #F6EBDD). */
+/* Hallmark · v2.0.0 · theme: sticker: sheet · dealt: 1/3 · draw: d956d4 · redesign: full */
+/* Sticker Theme (warm off-white sheet, warm black ink, Bowlby One SC + Sofia Sans, die-cut borders & hard offset shadows). */
 :root {
-  /* Latar & permukaan (3 tingkat kontras jelas) */
-  --bg-page: #FDF6EE;
-  --bg-surface: #FFFDF9;
-  --bg-subtle: #F6EBDD;
-  --bg-muted: #EADBC9;
-  --bg-media: #EFE2D2;
+  /* Token inti Hallmark Sticker */
+  --color-paper: oklch(95.7% 0.013 82);
+  --color-paper-2: oklch(92.8% 0.021 79);
+  --color-paper-3: oklch(99.4% 0.007 89);
+  --color-ink: oklch(21% 0.011 81);
+  --color-ink-2: oklch(30% 0.013 78);
+  --color-muted: oklch(48% 0.017 64);
+  --color-rule: oklch(86% 0.02 80);
+  --color-white: oklch(99.5% 0.003 82);
 
-  /* Permukaan gelap editorial (Hero beranda & panel kiri Auth) */
-  --surface-ink: #33200F;
-  --surface-ink-elevated: #452C17;
-  --surface-ink-border: #5E3F24;
-  --surface-ink-text: #FDF6EE;
-  --surface-ink-muted: #E2CEB8;
+  --color-accent: oklch(52% 0.22 2);
+  --color-accent-deep: oklch(46% 0.205 2);
+  --color-accent-2: oklch(87.6% 0.179 119);
+  --color-slot: oklch(95% 0.021 355);
+  --color-accent-ink: oklch(99.5% 0.003 82);
+  --color-focus: oklch(52% 0.22 2);
+
+  /* Latar & permukaan turunan */
+  --bg-page: var(--color-paper);
+  --bg-surface: var(--color-paper-3);
+  --bg-subtle: var(--color-paper-2);
+  --bg-muted: oklch(88% 0.02 79);
+  --bg-media: var(--color-slot);
+
+  /* Permukaan gelap (masthead & band kontras) */
+  --surface-ink: var(--color-ink);
+  --surface-ink-elevated: oklch(27% 0.013 78);
+  --surface-ink-border: oklch(36% 0.016 75);
+  --surface-ink-text: var(--color-paper);
+  --surface-ink-muted: oklch(82% 0.018 82);
 
   /* Garis batas tegas */
-  --border-hairline: #E8D9C8;
-  --border-subtle: #D8C3AC;
-  --border-strong: #B5987B;
+  --border-hairline: var(--color-rule);
+  --border-subtle: oklch(78% 0.018 78);
+  --border-strong: var(--color-ink);
 
-  /* Teks kontras tinggi (WCAG AA+) */
-  --text-primary: #33200F;
-  --text-secondary: #543921;
-  --text-muted: #735337;
-  --text-disabled: #A68B72;
+  /* Teks kontras tinggi */
+  --text-primary: var(--color-ink);
+  --text-secondary: var(--color-ink-2);
+  --text-muted: var(--color-muted);
+  --text-disabled: oklch(64% 0.014 74);
 
-  /* Aksen utama espresso (tombol utama & elemen struktural) */
-  --accent: #33200F;
-  --accent-hover: #4A3018;
-  --accent-active: #221409;
-  --accent-foreground: #FDF6EE;
-  --accent-soft: #EADBC9;
+  /* Alias aksen */
+  --accent: var(--color-ink);
+  --accent-hover: var(--color-ink-2);
+  --accent-active: oklch(16% 0.01 81);
+  --accent-foreground: var(--color-paper);
+  --accent-soft: var(--color-paper-2);
 
-  /* Aksen brand karamel/terakota terukur (tombol utama CTA, penanda section, tautan, focus ring) */
-  --brand: #9A4D18;
-  --brand-hover: #7C3C11;
-  --brand-soft: #F9ECDD;
-  --brand-border: #E2BFA0;
-  --brand-ink: #6E340E;
-  --brand-on-dark: #F2C18D;
+  --brand: var(--color-accent);
+  --brand-hover: var(--color-accent-deep);
+  --brand-soft: var(--color-slot);
+  --brand-border: oklch(82% 0.09 2);
+  --brand-ink: oklch(43% 0.19 2);
+  --brand-on-dark: var(--color-accent-2);
 
-  /* Permukaan tombol sekunder agar jelas di atas kartu */
-  --btn-secondary-bg: #F6EBDD;
-  --btn-secondary-hover: #EADBC9;
+  /* Permukaan tombol sekunder */
+  --btn-secondary-bg: var(--color-white);
+  --btn-secondary-hover: var(--color-accent-2);
 
-  /* Semantik status (selalu dipasangkan dengan teks/ikon) */
+  /* Semantik status */
   --status-success-text: #065F46;
   --status-success-bg: #ECFDF5;
-  --status-success-border: #6EE7B7;
+  --status-success-border: #34D399;
 
-  --status-warning-text: #92400E;
-  --status-warning-bg: #FFFBEB;
-  --status-warning-border: #FCD34D;
+  --status-warning-text: #78350F;
+  --status-warning-bg: #FEF3C7;
+  --status-warning-border: #F59E0B;
 
   --status-danger-text: #991B1B;
-  --status-danger-bg: #FEF2F2;
-  --status-danger-border: #FCA5A5;
+  --status-danger-bg: #FEE2E2;
+  --status-danger-border: #F87171;
 
-  --status-info-text: #7C3C11;
-  --status-info-bg: #F9ECDD;
-  --status-info-border: #E2BFA0;
+  --status-info-text: var(--color-ink);
+  --status-info-bg: var(--color-accent-2);
+  --status-info-border: var(--color-ink);
 
-  --status-muted-text: #543921;
-  --status-muted-bg: #F6EBDD;
-  --status-muted-border: #D8C3AC;
+  --status-muted-text: var(--color-ink-2);
+  --status-muted-bg: var(--color-paper-2);
+  --status-muted-border: var(--border-subtle);
 
-  /* Tipografi */
-  --font-heading: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  /* Tipografi Sticker */
+  --font-display: "Bowlby One SC", "Plus Jakarta Sans", ui-sans-serif, sans-serif;
+  --font-heading: "Sofia Sans", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: "Sofia Sans", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --tracking-display: 0.005em;
 
-  /* Radius & elevasi mikro terukur */
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 10px;
-  --radius-xl: 12px;
-  --radius-pill: 9999px;
+  /* Radius & bayangan keras offset Sticker (tanpa blur di storefront) */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --radius-card: 18px;
+  --radius-photo: 22px;
+  --radius-pill: 999px;
 
   --shadow-none: none;
-  --shadow-card: 0 1px 2px rgba(51, 32, 15, 0.06), 0 1px 3px rgba(51, 32, 15, 0.04);
-  --shadow-card-hover: 0 10px 22px -6px rgba(51, 32, 15, 0.14), 0 3px 8px -2px rgba(51, 32, 15, 0.07);
-  --shadow-topbar: 0 1px 3px rgba(51, 32, 15, 0.08);
-  --shadow-dropdown: 0 4px 10px rgba(51, 32, 15, 0.1);
-  --shadow-modal: 0 16px 32px -8px rgba(51, 32, 15, 0.2), 0 4px 12px rgba(51, 32, 15, 0.09);
+  --shadow-diecut: 5px 6px 0 var(--color-ink);
+  --shadow-diecut-sm: 3px 4px 0 var(--color-ink);
+  --shadow-press: 1px 1px 0 var(--color-ink);
+  --shadow-card: 3px 4px 0 var(--color-ink);
+  --shadow-card-hover: 5px 6px 0 var(--color-ink);
+  --shadow-topbar: 0 2px 0 var(--color-ink);
+  --shadow-dropdown: 4px 5px 0 var(--color-ink);
+  --shadow-modal: 6px 8px 0 var(--color-ink);
+  --shadow-action-hairline: 0 1px 1px rgba(51, 32, 15, 0.04);
+  --backdrop: rgba(31, 27, 23, 0.5);
+  --topbar-btn-border: rgba(255, 255, 255, 0.35);
+  --print-bg: #FCFBF8;
+  --print-ink: #1C1A17;
+  --analytics-neutral: var(--color-muted);
 
-  /* Gerak halus fungsional */
-  --transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Fisika gerak micro Sticker */
+  --dur-micro: 140ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-fast: 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
 
   /* Alias kompatibilitas ringan */
   --color-primary: var(--accent);
@@ -101,6 +132,12 @@
   --color-orange: #D97706;
 }
 
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scrollbar-color: var(--color-ink) var(--color-paper-2);
+}
+
 *,
 *::before,
 *::after {
@@ -109,18 +146,47 @@
 
 body {
   margin: 0;
-  background: var(--bg-page);
-  color: var(--text-primary);
+  overflow-x: clip;
+  background: var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-body);
-  font-size: 0.9375rem;
-  line-height: 1.6;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-accent-2);
+  color: var(--color-ink);
 }
 
 h1, h2, h3, h4 {
   font-family: var(--font-heading);
-  color: var(--text-primary);
+  color: var(--color-ink);
   letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border: 3px solid var(--color-white);
+  box-shadow: var(--shadow-diecut-sm);
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus-visible {
+  top: 0.75rem;
 }
 
 a {
@@ -129,8 +195,8 @@ a {
 
 .card {
   background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   box-shadow: var(--shadow-card);
 }
@@ -144,30 +210,31 @@ a {
   justify-content: center;
   gap: 0.5rem;
   font-family: var(--font-heading);
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 0.9375rem;
+  font-weight: 700;
   line-height: 1;
   text-decoration: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   cursor: pointer;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(224, 36, 94, 0.14);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), translate var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
 }
 
 .btn-primary {
-  min-height: 42px;
-  padding: 0.625rem 1.125rem;
-  background: var(--brand);
-  color: #FFFDF9;
-  border: 1px solid var(--brand);
-  box-shadow: 0 1px 2px rgba(154, 77, 24, 0.28);
+  min-height: 46px;
+  padding: 0.625rem 1.375rem;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  border: 0;
+  box-shadow: 0 0 0 4px var(--color-white), 4px 5px 0 var(--color-ink);
 }
 .btn-primary:hover {
-  background: var(--brand-hover);
-  border-color: var(--brand-hover);
+  background: var(--color-accent-deep);
 }
-.btn-primary:active {
-  background: var(--brand-ink);
-  border-color: var(--brand-ink);
+.btn-primary:active:not(:disabled) {
+  translate: 3px 4px;
+  box-shadow: 0 0 0 4px var(--color-white), var(--shadow-press);
 }
 .btn-primary:disabled {
   opacity: 0.45;
@@ -176,48 +243,47 @@ a {
 }
 
 .btn-secondary {
-  min-height: 42px;
-  padding: 0.625rem 1.125rem;
+  min-height: 44px;
+  padding: 0.625rem 1.25rem;
   background: var(--btn-secondary-bg);
-  color: var(--text-primary);
-  border: 1px solid var(--border-strong);
-  box-shadow: 0 1px 1px rgba(51, 32, 15, 0.06);
+  color: var(--color-ink);
+  border: 0;
+  box-shadow: inset 0 0 0 2px var(--color-ink);
 }
 .btn-secondary:hover {
   background: var(--btn-secondary-hover);
-  border-color: var(--text-primary);
+}
+.btn-secondary:active:not(:disabled) {
+  translate: 1px 1px;
 }
 .btn-secondary:disabled {
   opacity: 0.45;
   cursor: not-allowed;
-  box-shadow: none;
 }
 
 .btn-ghost-sm {
   min-height: 36px;
-  padding: 0.375rem 0.75rem;
-  background: var(--btn-secondary-bg);
-  color: var(--text-primary);
-  border: 1px solid var(--border-subtle);
+  padding: 0.375rem 0.875rem;
+  background: var(--color-white);
+  color: var(--color-ink);
+  border: 0;
+  box-shadow: inset 0 0 0 1.5px var(--color-ink);
   font-size: 0.8125rem;
-  box-shadow: 0 1px 1px rgba(51, 32, 15, 0.04);
 }
 .btn-ghost-sm:hover {
-  color: var(--text-primary);
-  border-color: var(--border-strong);
-  background: var(--btn-secondary-hover);
+  background: var(--color-accent-2);
 }
 
 .btn-danger-ghost {
   min-height: 36px;
-  padding: 0.375rem 0.75rem;
+  padding: 0.375rem 0.875rem;
   background: var(--status-danger-bg);
   color: var(--status-danger-text);
-  border: 1px solid var(--status-danger-border);
+  border: 1.5px solid var(--status-danger-border);
   font-size: 0.8125rem;
 }
 .btn-danger-ghost:hover {
-  background: #FEE2E2;
+  background: #FECACA;
   border-color: var(--color-red);
 }
 
@@ -227,44 +293,44 @@ a {
 .btn-danger-ghost:focus-visible,
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 2px;
+  outline: 2.5px solid var(--color-focus);
+  outline-offset: 3px;
 }
 
 .input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
   outline: none;
-  border-color: var(--brand);
-  box-shadow: 0 0 0 3px rgba(154, 77, 24, 0.2);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(224, 36, 94, 0.22);
 }
 
 .input {
   width: 100%;
-  min-height: 42px;
-  padding: 0.5625rem 0.75rem;
+  min-height: 44px;
+  padding: 0.5625rem 0.875rem;
   font-family: var(--font-body);
   font-size: 0.9375rem;
-  color: var(--text-primary);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  color: var(--color-ink);
+  background: var(--color-white);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-md);
+  transition: border-color var(--dur-micro) var(--ease-out);
 }
 .input::placeholder {
-  color: var(--text-muted);
-  opacity: 0.75;
+  color: var(--color-muted);
+  opacity: 0.85;
 }
 .input:hover:not(:disabled):not([readonly]) {
-  border-color: var(--border-strong);
+  border-color: var(--color-accent);
 }
 .input[aria-invalid="true"] {
   border-color: var(--color-red);
 }
 .input:disabled,
 .input[readonly] {
-  background: var(--bg-subtle);
-  color: var(--text-muted);
+  background: var(--color-paper-2);
+  color: var(--color-muted);
   cursor: not-allowed;
 }
 
@@ -273,27 +339,23 @@ textarea:focus-visible {
 .alert {
   max-width: 72rem;
   margin: 1rem auto 0;
-  padding: 0.875rem 1rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
+  padding: 0.875rem 1.125rem;
+  border-radius: var(--radius-card);
+  border: 2px solid var(--color-ink);
   font-size: 0.875rem;
   line-height: 1.5;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-diecut-sm);
 }
 .alert-success {
   background: var(--status-success-bg);
-  border-color: var(--status-success-border);
-  border-left: 4px solid var(--color-green);
   color: var(--status-success-text);
 }
 .alert-error {
   list-style-position: inside;
   background: var(--status-danger-bg);
-  border-color: var(--status-danger-border);
-  border-left: 4px solid var(--color-red);
   color: var(--status-danger-text);
 }
 .alert {
-  background: var(--bg-surface);
-  color: var(--text-primary);
+  background: var(--color-white);
+  color: var(--color-ink);
 }

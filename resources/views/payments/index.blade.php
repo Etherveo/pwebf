@@ -13,12 +13,8 @@
         ];
     @endphp
     <div class="admin-page">
-        <header class="admin-head">
-            <div>
-                <p class="admin-eyebrow">{{ config('store.name') }} &bull; Pembayaran</p>
-                <h1 class="admin-title">Riwayat Pembayaran</h1>
-                <p class="admin-subtitle">Semua pembayaran milikmu. Status hanya dapat dilihat, bukan diedit.</p>
-            </div>
+        <header class="st-page-head">
+            <h1 class="st-page-title">Riwayat Pembayaran</h1>
             <div class="admin-head-actions">
                 <a class="btn-secondary" href="{{ route('pesanan.index') }}">Kembali ke daftar pesanan</a>
             </div>

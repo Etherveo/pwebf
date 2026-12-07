@@ -5,6 +5,11 @@
         $selectedFulfillment = old('fulfillment_method', 'pickup');
         $couriers = $couriers ?? config('store.couriers', []);
         $addresses = $addresses ?? collect();
+        $storeWhatsapp = (string) config('store.whatsapp', '6281341406649');
+        $waDigits = preg_replace('/\D+/', '', $storeWhatsapp) ?? '';
+        if (str_starts_with($waDigits, '0')) {
+            $waDigits = '62'.substr($waDigits, 1);
+        }
     @endphp
     <div class="admin-page">
         <nav class="admin-back-nav" aria-label="Breadcrumb">
@@ -14,21 +19,14 @@
             </a>
         </nav>
 
-        <header class="admin-head">
-            <div>
-                <p class="admin-eyebrow">{{ config('store.name') }} &bull; Checkout</p>
-                <h1 class="admin-title">Checkout</h1>
-                <p class="admin-subtitle">Periksa barang pesananmu, pilih metode pemenuhan (ambil di toko atau kirim ekspedisi), lalu pilih metode pembayaran.</p>
-            </div>
+        <header class="st-page-head">
+            <h1 class="st-page-title">Checkout</h1>
+            <ol class="buyer-step-bar" aria-label="Tahapan pembelian">
+                <li class="buyer-step-item is-done">1 Keranjang</li>
+                <li class="buyer-step-item is-current" aria-current="step">2 Checkout</li>
+                <li class="buyer-step-item">3 Bayar</li>
+            </ol>
         </header>
-
-        <ol class="buyer-step-bar" aria-label="Tahapan pembelian">
-            <li class="buyer-step-item is-done">1 Keranjang</li>
-            <li class="buyer-step-sep" aria-hidden="true">&rarr;</li>
-            <li class="buyer-step-item is-current" aria-current="step">2 Pembayaran</li>
-            <li class="buyer-step-sep" aria-hidden="true">&rarr;</li>
-            <li class="buyer-step-item">3 Hasil</li>
-        </ol>
 
         <form method="POST" action="{{ route('checkout.store') }}" class="buyer-checkout-form" data-checkout-form data-subtotal-idr="{{ $total_idr }}" onsubmit="this.querySelector('button[type=submit]').disabled = true;">
             @csrf
@@ -43,7 +41,7 @@
                                 <thead>
                                     <tr>
                                         <th>Produk</th>
-                                        <th>Harga satuan</th>
+                                        <th>Harga</th>
                                         <th>Jumlah</th>
                                         <th>Subtotal</th>
                                     </tr>
@@ -54,10 +52,10 @@
                                         <td data-label="Produk" class="admin-cell-primary">
                                             {{ $item->product->name }}
                                             @if ($item->product->is_preorder)
-                                                <div class="admin-cell-sub">Pre-Order {{ $item->product->preorder_eta ? '• '.$item->product->preorder_eta : '' }}</div>
+                                                <div class="admin-cell-sub">Pre-Order {{ $item->product->preorder_eta ? '· '.$item->product->preorder_eta : '' }}</div>
                                             @endif
                                         </td>
-                                        <td data-label="Harga satuan" class="admin-cell-nowrap">{{ $item->product->formattedPrice() }}</td>
+                                        <td data-label="Harga" class="admin-cell-nowrap">{{ $item->product->formattedPrice() }}</td>
                                         <td data-label="Jumlah">{{ $item->quantity }}</td>
                                         <td data-label="Subtotal" class="admin-cell-price">{{ 'Rp '.number_format($item->subtotalIdr(), 0, ',', '.') }}</td>
                                     </tr>
@@ -69,8 +67,7 @@
 
                     <div class="card admin-panel">
                         <fieldset class="buyer-method-fieldset">
-                            <legend class="admin-section-title">Metode pemenuhan pesanan</legend>
-                            <p class="admin-hint">Pilih ambil langsung di toko (Rp 0) atau pengiriman lewat kurir ekspedisi.</p>
+                            <legend class="admin-section-title">Pengambilan / Pengiriman</legend>
                             <div class="buyer-method-grid">
                                 <label class="buyer-method-card" for="fulfillment-pickup">
                                     <input type="radio" id="fulfillment-pickup" name="fulfillment_method" value="pickup" @checked($selectedFulfillment !== 'delivery') onchange="document.getElementById('box-pickup').hidden = false; document.getElementById('box-delivery').hidden = true;">
@@ -89,7 +86,16 @@
 
                         <div id="box-pickup" class="checkout-subpanel" @if ($selectedFulfillment === 'delivery') hidden @endif>
                             <h3 class="admin-section-title">Jadwal pengambilan</h3>
-                            <p class="admin-hint">Pesanan diambil di toko {{ config('store.name') }}. Pilih tanggal dan jam pengambilan.</p>
+                            <div class="st-pickup-address-box">
+                                <p class="st-pickup-address-title">Lokasi Pengambilan Toko</p>
+                                <p class="st-pickup-address-text">{{ config('store.pickup_address') }}</p>
+                                <p class="st-pickup-address-meta">
+                                    {{ config('store.pickup_hours') }}
+                                    @if ($waDigits !== '')
+                                        &bull; <a class="admin-cell-link" href="https://wa.me/{{ $waDigits }}" target="_blank" rel="noopener">WhatsApp {{ $storeWhatsapp }}</a>
+                                    @endif
+                                </p>
+                            </div>
                             <div class="admin-field-grid">
                                 <div class="admin-field">
                                     <label for="pickup_date" class="admin-label">Tanggal pengambilan</label>
@@ -108,10 +114,9 @@
                         </div>
 
                         <div id="box-delivery" class="checkout-subpanel" @if ($selectedFulfillment !== 'delivery') hidden @endif>
-                            <h3 class="admin-section-title">Detail pengiriman ekspedisi</h3>
                             <div class="admin-form">
                                 <div class="admin-field">
-                                    <label for="courier_code" class="admin-label">Pilih ekspedisi</label>
+                                    <label for="courier_code" class="admin-label">Kurir ekspedisi</label>
                                     <select class="input" id="courier_code" name="courier_code">
                                         @foreach ($couriers as $cKey => $courier)
                                             <option value="{{ $cKey }}" data-cost="{{ (int) $courier['cost_idr'] }}" data-label="{{ $courier['name'] }}" @selected(old('courier_code') === $cKey)>
@@ -124,9 +129,9 @@
 
                                 @if ($addresses->isNotEmpty())
                                     <div class="admin-field">
-                                        <label for="address_id" class="admin-label">Gunakan alamat tersimpan (opsional)</label>
+                                        <label for="address_id" class="admin-label">Alamat tersimpan</label>
                                         <select class="input" id="address_id" name="address_id">
-                                            <option value="">-- Isi alamat baru di bawah --</option>
+                                            <option value="">-- Isi alamat baru --</option>
                                             @foreach ($addresses as $addr)
                                                 <option value="{{ $addr->id }}" @selected((string) old('address_id', $addresses->first()->id) === (string) $addr->id)>
                                                     [{{ $addr->address_type }}] {{ $addr->recipient_name }} ({{ $addr->recipient_phone }}) &mdash; {{ $addr->street_address }}, {{ $addr->city }}
@@ -140,19 +145,19 @@
                                 <div class="admin-field-grid">
                                     <div class="admin-field">
                                         <label for="shipping_recipient_name" class="admin-label">Nama penerima</label>
-                                        <input class="input" id="shipping_recipient_name" name="shipping_recipient_name" value="{{ old('shipping_recipient_name', $user?->name) }}" placeholder="Nama lengkap penerima">
+                                        <input class="input" id="shipping_recipient_name" name="shipping_recipient_name" value="{{ old('shipping_recipient_name', $user?->name) }}" placeholder="Nama penerima">
                                         @error('shipping_recipient_name')<p class="alert-error field-error">{{ $message }}</p>@enderror
                                     </div>
                                     <div class="admin-field">
-                                        <label for="shipping_phone" class="admin-label">Nomor WhatsApp / HP penerima</label>
-                                        <input class="input" id="shipping_phone" name="shipping_phone" value="{{ old('shipping_phone', $user?->phone) }}" placeholder="Contoh: 081234567890">
+                                        <label for="shipping_phone" class="admin-label">Nomor WhatsApp / HP</label>
+                                        <input class="input" id="shipping_phone" name="shipping_phone" value="{{ old('shipping_phone', $user?->phone) }}" placeholder="081234567890">
                                         @error('shipping_phone')<p class="alert-error field-error">{{ $message }}</p>@enderror
                                     </div>
                                 </div>
 
                                 <div class="admin-field">
-                                    <label for="shipping_address" class="admin-label">Alamat lengkap pengiriman (jika tidak memilih alamat tersimpan)</label>
-                                    <textarea class="input admin-textarea" id="shipping_address" name="shipping_address" rows="3" placeholder="Nama jalan, nomor rumah, kelurahan, kecamatan, kota, kode pos">{{ old('shipping_address') }}</textarea>
+                                    <label for="shipping_address" class="admin-label">Alamat pengiriman</label>
+                                    <textarea class="input admin-textarea" id="shipping_address" name="shipping_address" rows="3" placeholder="Jalan, nomor rumah, kecamatan, kota, kode pos">{{ old('shipping_address') }}</textarea>
                                     @error('shipping_address')<p class="alert-error field-error">{{ $message }}</p>@enderror
                                 </div>
                             </div>
@@ -160,15 +165,15 @@
 
                         <div class="admin-field checkout-subpanel">
                             <label for="buyer_note" class="admin-label">Catatan pesanan (opsional)</label>
-                            <input class="input" id="buyer_note" name="buyer_note" maxlength="500" value="{{ old('buyer_note') }}" placeholder="Catatan tambahan untuk penjual">
+                            <input class="input" id="buyer_note" name="buyer_note" maxlength="500" value="{{ old('buyer_note') }}" placeholder="Catatan tambahan...">
                             @error('buyer_note')<p class="alert-error field-error">{{ $message }}</p>@enderror
                         </div>
                     </div>
 
                     <div class="card admin-panel">
                         <fieldset class="buyer-method-fieldset">
-                            <legend class="admin-section-title">Pilih metode pembayaran</legend>
-                            <p class="admin-hint">Batas waktu bayar setelah pesanan dibuat: {{ $expiry_minutes }} menit.</p>
+                            <legend class="admin-section-title">Metode pembayaran</legend>
+                            <p class="admin-hint">Batas waktu bayar: {{ $expiry_minutes }} menit.</p>
                             <div class="buyer-method-grid">
                                 @foreach ($methods as $method)
                                     <label class="buyer-method-card" for="metode-{{ $method['code'] }}">
@@ -197,9 +202,9 @@
                             <strong id="summary-shipping-cost">Rp 0</strong>
                         </li>
                     </ul>
-                    <p class="admin-hint" id="summary-shipping-note">Jika memilih pengiriman ekspedisi, ongkos kirim kurir akan ditambahkan otomatis pada total tagihan pesanan.</p>
+                    <p class="admin-hint" id="summary-shipping-note">Ongkos kirim ditambahkan otomatis bila memilih ekspedisi.</p>
                     <p class="buyer-total-line">
-                        <span id="summary-total-label">Subtotal Barang:</span>
+                        <span id="summary-total-label">Total Tagihan:</span>
                         <strong id="summary-total-value">{{ 'Rp '.number_format($total_idr, 0, ',', '.') }}</strong>
                     </p>
                     <button class="btn-primary buyer-cta-block" type="submit">Buat Pesanan</button>

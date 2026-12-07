@@ -18,12 +18,8 @@
             </a>
         </nav>
 
-        <header class="admin-head">
-            <div>
-                <p class="admin-eyebrow">{{ config('store.name') }} &bull; Pembayaran</p>
-                <h1 class="admin-title">Pembayaran</h1>
-                <p class="admin-subtitle">Ikuti instruksi di bawah ini untuk menyelesaikan pembayaran pesananmu dan unggah bukti bayar.</p>
-            </div>
+        <header class="st-page-head">
+            <h1 class="st-page-title">Pembayaran</h1>
             <div class="admin-head-actions">
                 <span class="status-chip status-chip-warning">
                     <span>{{ $payment->statusLabel() }}</span>

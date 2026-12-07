@@ -4,7 +4,6 @@
     <div class="auth-page">
         <section class="auth-brand" aria-labelledby="auth-brand-title">
             <div>
-                <p class="auth-eyebrow">{{ config('store.name') }}{{ config('store.location') ? ' • '.config('store.location') : '' }}</p>
                 <h2 id="auth-brand-title" class="auth-brand-title">{{ config('store.auth_headline') }}</h2>
                 <p class="auth-brand-text">{{ config('store.auth_description') }}</p>
             </div>
@@ -17,9 +16,8 @@
         </section>
 
         <div class="auth-card">
-            <p class="auth-eyebrow auth-eyebrow-primary">Akun pembeli</p>
             <h1 class="auth-title">Buat akun pembeli</h1>
-            <p class="auth-subtitle">Satu akun untuk belanja dan melihat riwayat pesananmu di {{ config('store.name') }}.</p>
+            <p class="auth-subtitle">Satu akun untuk belanja dan memantau pesananmu di {{ config('store.name') }}.</p>
 
             <form method="POST" action="{{ route('daftar') }}" class="auth-form">
                 @csrf

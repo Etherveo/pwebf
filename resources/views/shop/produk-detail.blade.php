@@ -1,8 +1,15 @@
 @extends('layouts.app')
 
 @section('content')
-    @php($habis = $product->stock_available <= 0)
-    @php($isBuyer = auth('web')->user()?->isPembeli() === true)
+    @php
+        $habis = $product->stock_available <= 0;
+        $isBuyer = auth('web')->user()?->isPembeli() === true;
+        $storeWhatsapp = (string) config('store.whatsapp', '6281341406649');
+        $waDigits = preg_replace('/\D+/', '', $storeWhatsapp) ?? '';
+        if (str_starts_with($waDigits, '0')) {
+            $waDigits = '62'.substr($waDigits, 1);
+        }
+    @endphp
     <div class="shop-page">
         <nav class="shop-breadcrumb" aria-label="Breadcrumb">
             <a href="{{ route('katalog') }}">Katalog</a>
@@ -44,16 +51,16 @@
                     @endif
                 </div>
 
-                <h1 class="shop-title">{{ $product->name }}</h1>
-                <p class="product-category">Kategori: {{ $product->category?->name }}</p>
-                <p class="product-price product-price-lg">{{ $product->formattedPrice() }}</p>
+                <h1 class="st-detail-title">{{ $product->name }}</h1>
+                <p class="st-detail-price">{{ $product->formattedPrice() }}</p>
+                <p @class(['product-stock', 'is-out' => $habis])>Stok tersedia: {{ $habis ? 'Habis' : $product->stock_available }}</p>
+
                 @if ($product->is_preorder && $product->preorder_eta)
-                    <p class="admin-info-box"><strong>Info Pre-Order:</strong> {{ $product->preorder_eta }}</p>
+                    <p class="st-detail-eta"><strong>Estimasi PO:</strong> {{ $product->preorder_eta }}</p>
                 @endif
                 @if ($product->description)
                     <p class="product-description">{{ $product->description }}</p>
                 @endif
-                <p @class(['product-stock', 'is-out' => $habis])>Stok tersedia: {{ $habis ? 'Habis' : $product->stock_available }}</p>
 
                 @if (! $habis)
                     @if ($isBuyer)
@@ -78,14 +85,19 @@
                 @else
                     <div class="product-buy">
                         <button class="btn-primary" type="button" disabled>Tambah ke Keranjang</button>
-                        <p class="product-out-note">Stok produk ini sedang habis.</p>
+                        <p class="product-out-note">Stok habis.</p>
                     </div>
                 @endif
 
-                <p><a class="admin-back-link" href="{{ route('katalog') }}">
-                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-                    <span>Kembali ke katalog</span>
-                </a></p>
+                <div class="st-detail-facts">
+                    <p><strong>Ambil di toko (Rp 0):</strong> {{ config('store.pickup_address') }}</p>
+                    <p>
+                        <strong>Ekspedisi:</strong> JNE / J&amp;T / SiCepat
+                        @if ($waDigits !== '')
+                            &bull; <a class="admin-cell-link" href="https://wa.me/{{ $waDigits }}" target="_blank" rel="noopener">Tanya via WhatsApp {{ $storeWhatsapp }}</a>
+                        @endif
+                    </p>
+                </div>
             </div>
         </article>
     </div>
@@ -98,7 +110,7 @@
                     <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
                 </button>
                 <h2 id="guest-popup-title" class="guest-popup-title">Masuk dulu untuk membeli</h2>
-                <p id="guest-popup-desc" class="guest-popup-text">Kamu perlu masuk atau daftar sebagai pembeli sebelum menambahkan produk ke keranjang.</p>
+                <p id="guest-popup-desc" class="guest-popup-text">Masuk atau daftar sebagai pembeli untuk menyimpan barang ke keranjang.</p>
                 <div class="guest-popup-actions">
                     <a class="btn-primary" href="{{ route('masuk') }}">Masuk</a>
                     <a class="btn-secondary" href="{{ route('daftar') }}">Daftar pembeli</a>

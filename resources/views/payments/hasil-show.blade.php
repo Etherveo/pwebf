@@ -5,14 +5,6 @@
          3:105817, 3:105960). Tiga varian hasil (paid, failed, expired),
          form bayar-ulang, form batal, dan semua tautan dipertahankan. --}}
     <div class="admin-page pay-result-wrap">
-        <header class="admin-head">
-            <div>
-                <p class="admin-eyebrow">{{ config('store.name') }} &bull; Pembayaran</p>
-                <p class="admin-title">Hasil Transaksi</p>
-                <p class="admin-subtitle">Status hasil transaksi pembayaran pesananmu.</p>
-            </div>
-        </header>
-
         <div class="card admin-panel pay-result-card">
             @if ($payment->status === 'paid')
                 <div class="pay-result-icon is-success" aria-hidden="true">

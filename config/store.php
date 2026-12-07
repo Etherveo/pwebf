@@ -24,8 +24,10 @@ return [
     // Jendela deduplikasi event tampilan produk (dalam menit per pembeli & produk).
     'view_event_dedup_minutes' => (int) env('VIEW_EVENT_DEDUP_MINUTES', 30),
 
-    // Kontak WhatsApp penjual & media sosial resmi toko.
-    'whatsapp' => env('STORE_WHATSAPP', '081234567890'),
+    // Kontak WhatsApp penjual, alamat & jam pengambilan di toko, dan media sosial resmi toko.
+    'whatsapp' => env('STORE_WHATSAPP', '6281341406649'),
+    'pickup_address' => env('STORE_PICKUP_ADDRESS', 'Konfirmasi titik lokasi pengambilan via WhatsApp 6281341406649'),
+    'pickup_hours' => env('STORE_PICKUP_HOURS', 'Setiap hari 10.00–20.00 WITA'),
     'socials' => [
         [
             'platform' => 'Instagram',

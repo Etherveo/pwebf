@@ -5,17 +5,12 @@
          Semua form (PUT ubah jumlah, DELETE hapus item), batas 1–99, dan
          penanganan blokir checkout dipertahankan. --}}
     <div class="admin-page">
-        <header class="admin-head">
-            <div>
-                <p class="admin-eyebrow">{{ config('store.name') }} &bull; Keranjang</p>
-                <h1 class="admin-title">Keranjang</h1>
-                <p class="admin-subtitle">
-                    @if ($items->isEmpty())
-                        Belum ada barang yang kamu pilih.
-                    @else
-                        {{ $items->count() }} jenis produk &bull; {{ $items->sum('quantity') }} barang. Periksa jumlah sebelum melanjutkan ke pembayaran.
-                    @endif
-                </p>
+        <header class="st-page-head">
+            <div class="st-page-head-group">
+                <h1 class="st-page-title">Keranjang</h1>
+                @if (! $items->isEmpty())
+                    <span class="st-count-pill">{{ $items->count() }} jenis &bull; {{ $items->sum('quantity') }} barang</span>
+                @endif
             </div>
             <div class="admin-head-actions">
                 <a class="btn-secondary" href="{{ route('katalog') }}">Lanjut belanja</a>
@@ -106,8 +101,6 @@
                     @else
                         <a class="btn-primary buyer-cta-block" href="{{ route('checkout.show') }}">Lanjut ke Checkout</a>
                     @endif
-
-                    <p class="buyer-summary-note">Total dihitung dari harga satuan &times; jumlah barang di server.</p>
                 </aside>
             </div>
         @endif

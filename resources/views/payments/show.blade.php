@@ -30,12 +30,8 @@
             </a>
         </nav>
 
-        <header class="admin-head">
-            <div>
-                <p class="admin-eyebrow">{{ config('store.name') }} &bull; Pembayaran</p>
-                <h1 class="admin-title">Detail Pembayaran</h1>
-                <p class="admin-subtitle">Ringkasan pembayaran dan status pesanan terkait.</p>
-            </div>
+        <header class="st-page-head">
+            <h1 class="st-page-title">Detail Pembayaran</h1>
             <div class="admin-head-actions">
                 <span class="status-chip {{ $paymentChips[$payment->status] ?? 'status-chip-muted' }}">
                     <span>{{ $payment->statusLabel() }}</span>
