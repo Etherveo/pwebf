@@ -4,7 +4,7 @@
     $merchantCity = $qrisMeta['merchant_city'] ?? 'Kota Gorontalo';
     $nmid = $qrisMeta['nmid'] ?? 'ID1025420912582';
     $crc = $qrisMeta['crc'] ?? substr($qrPayload, -4);
-    $staticImagePath = $qrisMeta['static_image_path'] ?? config('qris.static_image_path', '/images/qris/ira-qris-sementara.jpg');
+    $staticImagePath = $qrisMeta['static_image_path'] ?? config('qris.static_image_path', '/images/qris/cloraamine-qris-sementara.jpg');
 @endphp
 
 <div class="pay-qr-section" data-qris-dynamic-card>

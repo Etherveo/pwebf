@@ -24,7 +24,7 @@ class QrisDynamicService
 
     public function staticImagePath(): string
     {
-        return (string) config('qris.static_image_path', '/images/qris/ira-qris-sementara.jpg');
+        return (string) config('qris.static_image_path', '/images/qris/cloraamine-qris-sementara.jpg');
     }
 
     /**

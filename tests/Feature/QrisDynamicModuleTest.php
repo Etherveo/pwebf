@@ -13,7 +13,7 @@ use App\Services\QrisDynamicService;
 use Carbon\Carbon;
 use Illuminate\Support\Str;
 
-test('QrisCrc16 and QrisParser validate and decode the static QRIS from ira-qris-sementara.jpg', function () {
+test('QrisCrc16 and QrisParser validate and decode the static QRIS from cloraamine-qris-sementara.jpg', function () {
     $staticQris = (string) config('qris.static_payload');
 
     expect(QrisCrc16::verify($staticQris))->toBeTrue();
@@ -178,7 +178,7 @@ test('checkout with QRIS generates dynamic QRIS payload with order total, render
     expect($vaPayment->qr_string)->toBeNull();
     $this->getJson('/pembayaran/'.$vaPayment->id.'/qris')->assertNotFound();
 
-    // Service static asset file exists in public/images/qris/ira-qris-sementara.jpg
+    // Service static asset file exists in public/images/qris/cloraamine-qris-sementara.jpg
     $service = app(QrisDynamicService::class);
     expect(file_exists(public_path(ltrim($service->staticImagePath(), '/'))))->toBeTrue();
 });
