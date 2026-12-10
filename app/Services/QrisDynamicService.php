@@ -84,6 +84,10 @@ class QrisDynamicService
      */
     public function metadataForPayment(Payment $payment): ?array
     {
+        if (! in_array($payment->provider, ['manual', 'qris'], true)) {
+            return null;
+        }
+
         $qrString = is_string($payment->qr_string) && trim($payment->qr_string) !== ''
             ? trim($payment->qr_string)
             : null;

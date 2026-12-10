@@ -140,7 +140,7 @@ class CartService
         if ((int) $item->cart_id !== (int) $cart->id) {
             // Same response as a missing item (ACC-09): never reveal
             // whether another account's item exists.
-            throw new ModelNotFoundException();
+            throw new ModelNotFoundException;
         }
     }
 }

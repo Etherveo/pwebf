@@ -120,6 +120,10 @@ class PaymentService
 
     public function instructionFor(Payment $payment): PaymentInstruction
     {
+        if ($payment->provider === 'midtrans') {
+            return new PaymentInstruction($payment->id, $payment->reference_code, null, null, $payment->snap_token, $payment->expires_at->toImmutable());
+        }
+
         $method = $this->method($payment->payment_method);
         $kind = $method['kind'] ?? 'qr';
 

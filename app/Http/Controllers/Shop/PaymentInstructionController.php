@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\RepayRequest;
 use App\Models\Order;
 use App\Models\Payment;
+use App\Payments\MidtransPaymentAdapter;
 use App\Services\OrderExpiryService;
 use App\Services\PaymentService;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -51,6 +52,13 @@ class PaymentInstructionController extends Controller
         if ($payment === null) {
             return redirect()->route('pesanan.show', $found)
                 ->with('status', 'Tidak ada pembayaran yang menunggu untuk pesanan ini.');
+        }
+
+        if ($payment->provider === 'midtrans') {
+            abort_unless(is_string($payment->payment_url)
+                && app(MidtransPaymentAdapter::class)->validPaymentUrl($payment->payment_url), 503, 'Halaman pembayaran belum tersedia.');
+
+            return redirect()->away($payment->payment_url);
         }
 
         $instruction = $this->payments->instructionFor($payment);

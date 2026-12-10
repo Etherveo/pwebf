@@ -239,7 +239,7 @@ class CheckoutService
     {
         if ((int) $order->user_id !== (int) $user->id) {
             // Same response as a missing order (ACC-09).
-            throw new ModelNotFoundException();
+            throw new ModelNotFoundException;
         }
 
         return DB::transaction(function () use ($user, $order) {

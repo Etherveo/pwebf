@@ -11,12 +11,14 @@ class ProviderRegistry
 {
     /** @var array<string, class-string<PaymentAdapter>> */
     public const DRIVERS = [
+        'midtrans' => MidtransPaymentAdapter::class,
         'manual' => ManualPaymentAdapter::class,
         'qris' => QrisPaymentAdapter::class,
     ];
 
     /** @var array<string, class-string<PaymentAdapter>> */
     public const PROVIDERS = [
+        'midtrans' => MidtransPaymentAdapter::class,
         'manual' => ManualPaymentAdapter::class,
         'qris' => QrisPaymentAdapter::class,
     ];

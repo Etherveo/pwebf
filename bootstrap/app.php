@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Middleware\Authenticate;
+use App\Http\Middleware\EnsureActiveAccount;
+use App\Http\Middleware\EnsureRole;
+use App\Http\Middleware\PreventBackHistory;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -15,10 +19,10 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // Unauthenticated redirects go to the unified login form (/masuk).
         $middleware->alias([
-            'auth' => \App\Http\Middleware\Authenticate::class,
-            'role' => \App\Http\Middleware\EnsureRole::class,
-            'active' => \App\Http\Middleware\EnsureActiveAccount::class,
-            'no-cache' => \App\Http\Middleware\PreventBackHistory::class,
+            'auth' => Authenticate::class,
+            'role' => EnsureRole::class,
+            'active' => EnsureActiveAccount::class,
+            'no-cache' => PreventBackHistory::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

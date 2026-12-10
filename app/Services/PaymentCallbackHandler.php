@@ -44,6 +44,7 @@ class PaymentCallbackHandler
             // menunggu_pembayaran and the stock stays reserved.
             'failed' => $this->payments->markFailed($payment, 'callback_gateway', $requestId),
             'expired' => $this->payments->markExpired($payment, 'job_kedaluwarsa', $requestId),
+            'cancelled' => $this->payments->markCancelled($payment, null, 'callback_gateway', $requestId),
             default => throw new \InvalidArgumentException('Status callback tidak dikenal: '.$status),
         };
 

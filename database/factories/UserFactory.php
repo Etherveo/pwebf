@@ -33,7 +33,7 @@ class UserFactory extends Factory
             'role' => 'pembeli',
             'is_active' => true,
             'username' => function (array $attributes) {
-                return Str::slug($attributes['name'], '') . fake()->unique()->numberBetween(1, 9999);
+                return Str::slug($attributes['name'], '').fake()->unique()->numberBetween(1, 9999);
             },
             'phone' => '08'.fake()->numerify('##########'),
             'gender' => fake()->randomElement(['laki-laki', 'perempuan']),

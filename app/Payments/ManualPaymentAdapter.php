@@ -96,6 +96,10 @@ class ManualPaymentAdapter implements PaymentAdapter
 
         $payment->loadMissing('order');
 
+        if (! in_array($payment->provider, ['manual', 'qris'], true)) {
+            return new CallbackResult('not_found', requestId: $requestId);
+        }
+
         if ($payload['order_id'] !== $payment->order->order_number
             || $payload['reference'] !== $payment->reference_code
         ) {

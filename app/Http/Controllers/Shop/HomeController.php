@@ -64,4 +64,3 @@ class HomeController extends Controller
         ]);
     }
 }
-
