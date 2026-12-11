@@ -12,9 +12,13 @@ Metode `qris` aplikasi dipetakan ke `other_qris` pada `enabled_payments` Snap, s
 
 Atur Payment Notification URL pada dashboard sandbox ke URL HTTPS publik aplikasi dengan path `/api/v1/webhooks/payments/midtrans`. Alamat localhost tidak dapat menerima notifikasi dari Midtrans; pengujian lokal memerlukan tunnel HTTPS yang diarahkan ke aplikasi. Tidak diperlukan endpoint baru atau perubahan pengecualian CSRF.
 
-Notifikasi diverifikasi menggunakan `SHA512(order_id + status_code + gross_amount + ServerKey)` dan perbandingan waktu konstan. Secret kosong, signature tidak valid, identitas transaksi tidak cocok, nominal berbeda, dan status tidak dikenal ditolak. HMAC SHA256 untuk provider lama tetap berlaku.
+Notifikasi diverifikasi menggunakan `SHA512(order_id + status_code + gross_amount + SignatureSecretKey)` dan perbandingan waktu konstan. Isi `MIDTRANS_SIGNATURE_KEY` dengan Signature Secret Key dari dashboard Midtrans, terpisah dari `MIDTRANS_SERVER_KEY` untuk autentikasi API. Sesuai [panduan webhook Midtrans](https://docs.midtrans.com/docs/https-notification-webhooks), signature diverifikasi dengan Signature Secret Key. Nilainya hanya disimpan pada environment lokal.
 
-Karena signature Midtrans tidak mencakup `transaction_status` dan `fraud_status`, adapter juga mengambil status dari API Midtrans menggunakan Server Key dan mencocokkannya sebelum memproses notifikasi. Kegagalan API tidak mengubah pembayaran; pengiriman ulang notifikasi dapat dicoba setelah layanan tersedia.
+Untuk transisi konfigurasi lama, adapter memakai Server Key hanya ketika `MIDTRANS_SIGNATURE_KEY` kosong atau belum diisi. Jika Signature Secret Key sudah diisi, signature Server Key ditolak tanpa mencoba fallback. Jika kedua kunci kosong, verifikasi selalu gagal. Signature tidak valid, identitas transaksi tidak cocok, nominal berbeda, dan status tidak dikenal ditolak. HMAC SHA256 untuk provider lama tetap berlaku.
+
+Karena signature Midtrans tidak mencakup `transaction_status` dan `fraud_status`, adapter juga mengambil status dari API Midtrans menggunakan Server Key dan mencocokkannya sebelum memproses notifikasi. Pembayaran dengan `snap_token` menggunakan `GET /snap/v1/transactions/{token}/status` pada host Snap sandbox, baik untuk webhook maupun `getPaymentStatus()`. Pembayaran tanpa token tetap menggunakan Core API `GET /v2/{order_id}/status`. Token diambil dari data pembayaran tersimpan dan di-encode sebagai segmen path. Tidak ada fallback ke Core API ketika lookup Snap gagal. Identitas, nominal, dan status respons tetap diperiksa; kegagalan API tidak mengubah pembayaran.
+
+Setelah menambahkan `MIDTRANS_SIGNATURE_KEY` di environment, jalankan `php artisan config:clear` bila aplikasi memakai cache konfigurasi. Pengujian otomatis memakai kunci acak yang terpisah dari environment lokal.
 
 Pemetaan status:
 

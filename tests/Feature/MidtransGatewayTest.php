@@ -23,6 +23,7 @@ beforeEach(function () {
     config()->set([
         'payment.driver' => 'midtrans',
         'midtrans.server_key' => bin2hex(random_bytes(32)),
+        'midtrans.signature_key' => '',
         'midtrans.client_key' => '',
         'midtrans.is_production' => false,
     ]);
@@ -60,7 +61,8 @@ function midtransNotice(Payment $payment, string $status = 'settlement', array $
         'transaction_status' => $status,
         'fraud_status' => 'accept',
     ], $overrides);
-    $payload['signature_key'] = hash('sha512', $payload['order_id'].$payload['status_code'].$payload['gross_amount'].config('midtrans.server_key'));
+    $key = config('midtrans.signature_key') ?: config('midtrans.server_key');
+    $payload['signature_key'] = hash('sha512', $payload['order_id'].$payload['status_code'].$payload['gross_amount'].$key);
     MT_Tests::$stubHttpResponse = json_encode($payload);
 
     return $payload;
@@ -124,6 +126,52 @@ test('wrong missing or malformed signatures fail closed', function () {
     expect($payment->order->fresh()->status)->toBe('menunggu_pembayaran');
     expect($payment->transitions()->count())->toBe(1);
 });
+
+test('notification uses the separate signature secret after server key rotation', function () {
+    config()->set('midtrans.signature_key', bin2hex(random_bytes(32)));
+    $payment = midtransCheckout($this, 'dana');
+    $payload = midtransNotice($payment);
+    config()->set('midtrans.server_key', bin2hex(random_bytes(32)));
+    $this->postJson('/api/v1/webhooks/payments/midtrans', $payload)
+        ->assertOk()->assertJson(['payment_status' => 'paid']);
+    expect(MT_Tests::$lastHttpRequest['server_key'])->toBe(config('midtrans.server_key'));
+});
+
+test('configured signature secret rejects server key signatures without falling back', function () {
+    $payment = midtransCheckout($this);
+    $payload = midtransNotice($payment);
+    config()->set('midtrans.signature_key', bin2hex(random_bytes(32)));
+    MT_Tests::$lastHttpRequest = [];
+    $this->postJson('/api/v1/webhooks/payments/midtrans', $payload)->assertUnauthorized();
+    expect($payment->fresh()->status)->toBe('pending');
+    expect(MT_Tests::$lastHttpRequest)->toBe([]);
+});
+
+test('Snap status verification uses the stored token instead of the Core API order endpoint', function () {
+    $payment = midtransCheckout($this, 'dana');
+    $payload = midtransNotice($payment);
+    $this->postJson('/api/v1/webhooks/payments/midtrans', $payload)->assertOk()->assertJson(['payment_status' => 'paid']);
+    expect(MT_Tests::$lastHttpRequest['url'])->toBe('https://app.sandbox.midtrans.com/snap/v1/transactions/snap-test-token/status');
+    expect(app(PaymentAdapter::class)->getPaymentStatus($payment->id)->status)->toBe('paid');
+    expect(MT_Tests::$lastHttpRequest['url'])->toBe('https://app.sandbox.midtrans.com/snap/v1/transactions/snap-test-token/status');
+});
+
+test('payments without a Snap token retain Core API status lookup', function () {
+    $payment = midtransCheckout($this);
+    $payment->update(['snap_token' => null]);
+    midtransNotice($payment);
+    expect(app(PaymentAdapter::class)->getPaymentStatus($payment->id)->status)->toBe('paid');
+    expect(MT_Tests::$lastHttpRequest['url'])->toBe('https://api.sandbox.midtrans.com/v2/'.$payment->provider_payment_id.'/status');
+});
+
+test('Snap status with mismatched identity or amount cannot approve a notification', function (array $overrides) {
+    $payment = midtransCheckout($this);
+    $payload = midtransNotice($payment);
+    MT_Tests::$stubHttpResponse = json_encode(array_merge($payload, $overrides));
+    $this->postJson('/api/v1/webhooks/payments/midtrans', $payload)->assertUnprocessable();
+    expect($payment->fresh()->status)->toBe('pending');
+    expect($payment->transitions()->count())->toBe(1);
+})->with([['overrides' => ['order_id' => 'another-order']], ['overrides' => ['gross_amount' => '1.00']]]);
 
 test('signed mismatched amounts unknown status and other providers are rejected', function () {
     $payment = midtransCheckout($this);

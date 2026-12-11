@@ -11,6 +11,7 @@ use Exception;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Midtrans\ApiRequestor;
 use Midtrans\Config;
 use Midtrans\Snap;
 use Midtrans\Transaction;
@@ -79,7 +80,7 @@ class MidtransPaymentAdapter implements PaymentAdapter
     public function getPaymentStatus(string $paymentId): PaymentStatus
     {
         $payment = Payment::where('provider', 'midtrans')->findOrFail($paymentId);
-        $response = (array) $this->request(fn () => Transaction::status($payment->provider_payment_id));
+        $response = $this->providerStatus($payment);
         $status = $this->status($response);
         if ($status === null || ! $this->matches($payment, $response)) {
             throw ValidationException::withMessages(['payment_method' => 'Status pembayaran Midtrans tidak valid.']);
@@ -91,7 +92,10 @@ class MidtransPaymentAdapter implements PaymentAdapter
     public function handleCallback(array $payload, ?string $signature, string $rawBody): CallbackResult
     {
         $requestId = (string) Str::uuid();
-        $key = (string) config('midtrans.server_key', '');
+        $key = (string) config('midtrans.signature_key', '');
+        if ($key === '') {
+            $key = (string) config('midtrans.server_key', '');
+        }
         foreach (['order_id', 'status_code', 'gross_amount', 'signature_key'] as $field) {
             if (! isset($payload[$field]) || ! is_string($payload[$field]) || $payload[$field] === '') {
                 return new CallbackResult('unauthorized', message: 'Signature tidak valid.', requestId: $requestId);
@@ -116,7 +120,7 @@ class MidtransPaymentAdapter implements PaymentAdapter
         }
 
         // Midtrans signs the amount and status code, but not transaction_status or fraud_status.
-        $verified = (array) $this->request(fn () => Transaction::status($payment->provider_payment_id));
+        $verified = $this->providerStatus($payment);
         if (! $this->matches($payment, $verified) || $this->status($verified) !== $status) {
             return new CallbackResult('invalid', message: 'Status notifikasi tidak cocok dengan Midtrans.', requestId: $requestId);
         }
@@ -156,6 +160,21 @@ class MidtransPaymentAdapter implements PaymentAdapter
             'expire' => 'expired',
             default => null,
         };
+    }
+
+    private function providerStatus(Payment $payment): array
+    {
+        return (array) $this->request(function () use ($payment) {
+            if (is_string($payment->snap_token) && $payment->snap_token !== '') {
+                return ApiRequestor::get(
+                    Config::getSnapBaseUrl().'/transactions/'.rawurlencode($payment->snap_token).'/status',
+                    Config::$serverKey,
+                    false,
+                );
+            }
+
+            return Transaction::status($payment->provider_payment_id);
+        });
     }
 
     private function matches(Payment $payment, array $payload): bool
