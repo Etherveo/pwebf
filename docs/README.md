@@ -1,23 +1,32 @@
 # Indeks Dokumentasi Proyek
 
-Direktori `docs/` memuat dua kelompok dokumen: **dokumen aktif untuk transformasi ke proyek e-commerce baru**, dan **dokumen baseline `iraweb`** yang menjelaskan source code hasil clone sebelum diubah.
+Direktori `docs/` memuat dokumentasi codebase Cloraamine saat ini, catatan kerja, dokumen UI yang sudah digantikan, dan arsip baseline `iraweb`. Arsip baseline dipertahankan sebagai referensi sejarah dan tidak menggambarkan aplikasi aktif.
 
 ---
 
-## 1. Dokumen Aktif (Tujuan Proyek Baru)
+## 1. Dokumen Aktif dan Referensi Proyek
 
 | Dokumen | Isi Utama | Status |
 | --- | --- | --- |
-| [audit-iraweb.md](audit-iraweb.md) | Analisis faktual struktur repo `Etherveo/iraweb`, arsitektur saat ini, inventaris modul keep/refactor/hapus, ketergantungan lintas modul, dan selisih kode vs dokumen lama. | Aktif (acuan audit) |
-| [roadmap-transformasi.md](roadmap-transformasi.md) | Rencana kerja bertahap (Fase 0–6) untuk 4 tujuan akhir: UI Minimalist, Rebranding, Hapus Developer/Simulasi, dan E-commerce Scope Ringkas + Payment Gateway Riil. | Aktif (rencana kerja) |
-| [database-baru.md](database-baru.md) | Desain skema database baru dari nol (tanpa tabel/kolom developer & simulasi), strategi migrasi bersih, dan penyesuaian tabel `payments` untuk gateway riil. | Aktif (draf desain DB) |
-| [ui-minimalist-spec.md](ui-minimalist-spec.md) | Spesifikasi UI Minimalist pengganti Light Neumorphism (`UI.md`): palet netral kontras tinggi, border tipis, tanpa bayangan ganda, 2 aktor saja. | Aktif (draf spesifikasi UI) |
+| [audit-iraweb.md](audit-iraweb.md) | Audit historis struktur dan modul baseline `Etherveo/iraweb`. | Referensi audit baseline |
+| [roadmap-transformasi.md](roadmap-transformasi.md) | Status transformasi: Fase 0–5 selesai; Fase 6 perapihan dokumentasi sedang berjalan. | Aktif (status fase) |
+| [database-baru.md](database-baru.md) | Rancangan skema database greenfield untuk aplikasi baru. | Referensi skema |
+| [tema-sticker.md](tema-sticker.md) | Ringkasan token warna, tipografi, dan bentuk tema Hallmark Sticker dari implementasi. | Aktif (tema UI) |
+| [midtrans-sandbox.md](midtrans-sandbox.md) | Konfigurasi dan perilaku integrasi Midtrans Snap Sandbox serta cakupan tes otomatis. | Aktif (integrasi pembayaran) |
+| [codex/](codex/) | Tugas dan jawaban Codex yang disimpan sebagai catatan kerja, bukan spesifikasi produk. | Catatan kerja |
 
 ---
 
-## 2. Dokumen Baseline `iraweb` (Arsip Referensi Kode Saat Ini)
+## 2. Dokumen UI yang Digantikan
 
-Selama source code belum dimodifikasi, file-file di bawah ini tetap menjadi referensi perilaku baseline `iraweb` (*Ira Stationery*):
+| Dokumen | Status |
+| --- | --- |
+| [ui-minimalist-spec.md](ui-minimalist-spec.md) | Digantikan oleh tema Hallmark Sticker; dipertahankan sebagai catatan desain sebelumnya. |
+| [DESIGN.md](DESIGN.md) | Panduan desain sebelumnya; arahan visualnya digantikan oleh tema Hallmark Sticker. |
+
+## 3. Dokumen Baseline `iraweb` (Arsip Sejarah)
+
+File-file di bawah ini adalah arsip dokumen baseline `iraweb` (*Ira Stationery*):
 
 | Dokumen | Keterangan Baseline |
 | --- | --- |
@@ -30,4 +39,3 @@ Selama source code belum dimodifikasi, file-file di bawah ini tetap menjadi refe
 | [UI.md](UI.md) | Spesifikasi visual lama (*Light Neumorphism + Motion*, lavender `#6655F5`, 4 permukaan termasuk Panel Developer & Payment Simulator). |
 | [UI-CLAUDE.md](UI-CLAUDE.md) | Catatan kerja UI lama (termasuk aturan popup 5-ketukan untuk panel HTTP tersembunyi). |
 | [figma-mapping.md](figma-mapping.md) | Pemetaan frame Figma `Ira-IPPL` (export gambar lokal di-gitignore). |
-| [DESIGN.md](DESIGN.md) | Panduan generik UI/UX (dapat tetap dipakai sebagai prinsip umum usability/aksesibilitas). |

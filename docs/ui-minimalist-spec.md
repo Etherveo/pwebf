@@ -1,7 +1,6 @@
-# Spesifikasi UI Minimalist Warm Cream & Deep Espresso (Pengganti `docs/UI.md`)
+# Spesifikasi UI Minimalist Warm Cream & Deep Espresso (Digantikan Tema Sticker)
 
-> **Status:** Spesifikasi desain antarmuka aktif untuk proyek e-commerce **Cloraamine**.  
-> **Catatan Merek:** Seluruh tampilan wajib membaca nama merek dan copy dari konfigurasi terpusat (`config('store.name')`, `config('store.*')`), bukan string toko yang di-hardcode.
+> **Status: Digantikan.** Spesifikasi ini bukan panduan visual yang berlaku. Tampilan aktif menggunakan tema Sticker; lihat [tema-sticker.md](tema-sticker.md) dan implementasi token di `resources/css/tokens.css`.
 
 ---
 

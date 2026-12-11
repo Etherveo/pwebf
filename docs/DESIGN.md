@@ -1,6 +1,6 @@
 # DESIGN.md — Aturan UI/UX Proyek E-Commerce `Cloraamine` (Versi Diluruskan)
 
-> **Status Dokumen:** Versi `DESIGN.md` yang sudah diluruskan dari `DESIGN.md` v2 agar selaras 100% dengan codebase aktif **Cloraamine** (`resources/css/tokens.css`, `docs/ui-minimalist-spec.md`, `docs/roadmap-transformasi.md`, `config/store.php`) pada branch `feat/cloraamine-ecommerce`.
+> **Status: Digantikan.** Panduan ini memuat arahan visual lama dan tidak menjadi acuan tema aktif. Tema yang dipakai adalah Sticker; lihat [tema-sticker.md](tema-sticker.md) serta `resources/css/tokens.css` dan `resources/css/app.css`.
 
 ---
 

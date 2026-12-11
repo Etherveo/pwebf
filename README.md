@@ -1,6 +1,6 @@
-# Cloraamine — E-Commerce Minimalis
+# Cloraamine — Sistem Informasi Penjualan
 
-Aplikasi e-commerce berbasis Laravel untuk **Pembeli** dan **Admin Toko** (hasil transformasi dari baseline `iraweb`), dengan antarmuka minimalis, manajemen katalog & stok, checkout hingga konfirmasi pembayaran (`PAYMENT_DRIVER=manual` secara default, siap disambungkan ke payment gateway riil), serta panel operasional Admin Toko.
+Aplikasi Sistem Informasi Penjualan berbasis Laravel untuk **Pembeli** dan **Admin Toko**, hasil transformasi dari baseline `iraweb`. Aplikasi mencakup katalog, stok, checkout, pemenuhan pesanan, dan panel operasional Admin Toko dengan tema **Hallmark Sticker**. Integrasi pembayaran Midtrans Snap **Sandbox** sudah tersedia dan tercakup dalam tes otomatis; `PAYMENT_DRIVER=manual` tetap menjadi konfigurasi default. Fase 5 (integrasi payment gateway) selesai, dan Fase 6 (perapihan dokumentasi) sedang berjalan. Verifikasi Pest pada pembaruan ini lulus dengan **198 tes**.
 
 ---
 
@@ -149,6 +149,7 @@ php artisan test
 
 - [docs/README.md](docs/README.md) — Indeks dokumentasi aktif dan arsip referensi baseline `iraweb`.
 - [docs/database-baru.md](docs/database-baru.md) — Rancangan skema database baru.
-- [docs/ui-minimalist-spec.md](docs/ui-minimalist-spec.md) — Spesifikasi sistem visual Minimalist.
+- [docs/tema-sticker.md](docs/tema-sticker.md) — Ringkasan tema Sticker berdasarkan token dan layout yang digunakan aplikasi.
 - [docs/roadmap-transformasi.md](docs/roadmap-transformasi.md) — Roadmap transformasi dari baseline `iraweb`.
+- [docs/midtrans-sandbox.md](docs/midtrans-sandbox.md) — Konfigurasi dan perilaku integrasi Midtrans Snap Sandbox.
 - [AGENTS.md](AGENTS.md) & [CLAUDE.md](CLAUDE.md) — Pedoman kerja agen AI (keduanya cermin identik).
