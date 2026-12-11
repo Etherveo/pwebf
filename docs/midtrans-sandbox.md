@@ -8,6 +8,8 @@ Setelah pemilik toko memilih mengaktifkan sandbox, atur `PAYMENT_DRIVER=midtrans
 
 Setiap percobaan pembayaran memakai ULID pembayaran sebagai `order_id` Midtrans, tersimpan pada `provider_payment_id`. `snap_token` dan `payment_url` disimpan pada kolom yang sudah ada. Batas waktu Snap mengikuti sisa batas waktu pesanan. Rute instruksi pembayaran memverifikasi kepemilikan dan mengarahkan pembeli ke URL Snap sandbox. Jalur tersebut tidak menggunakan QRIS toko asli.
 
+Payload Snap menetapkan callback `finish` ke halaman hasil pembayaran, `unfinish` ke instruksi bayar pesanan, dan `error` ke detail pembayaran. URL callback dibuat dari rute aplikasi untuk pembayaran dan pesanan yang sedang dibuat, sehingga Snap tidak memakai URL redirect default dari dashboard merchant.
+
 Metode `qris` aplikasi dipetakan ke `other_qris` pada `enabled_payments` Snap, sesuai [referensi Other QRIS](https://docs.midtrans.com/reference/other-qris). Expiry memakai satuan menit dengan waktu mulai yang disesuaikan agar waktu akhir sama dengan tenggat pesanan; sisa waktu di bawah 20 detik ditolak sesuai batas minimum Snap pada [referensi Expiry Object](https://docs.midtrans.com/reference/json-objects#expiry-object).
 
 Atur Payment Notification URL pada dashboard sandbox ke URL HTTPS publik aplikasi dengan path `/api/v1/webhooks/payments/midtrans`. Alamat localhost tidak dapat menerima notifikasi dari Midtrans; pengujian lokal memerlukan tunnel HTTPS yang diarahkan ke aplikasi. Tidak diperlukan endpoint baru atau perubahan pengecualian CSRF.

@@ -81,6 +81,11 @@ test('Snap SDK creates and persists a sandbox transaction for each supported met
     expect($request['url'])->toBe('https://app.sandbox.midtrans.com/snap/v1/transactions');
     expect($request['data_hash']['transaction_details'])->toBe(['order_id' => $payment->id, 'gross_amount' => 30000]);
     expect($request['data_hash']['enabled_payments'])->toBe([$channel]);
+    expect($request['data_hash']['callbacks'])->toBe([
+        'finish' => route('pembayaran.hasil', $payment),
+        'unfinish' => route('pesanan.bayar', $payment->order),
+        'error' => route('pembayaran.show', $payment),
+    ]);
     $expiry = $request['data_hash']['expiry'];
     expect($expiry['unit'])->toBe('minutes');
     expect(Carbon::parse($expiry['start_time'])->addMinutes($expiry['duration'])->timestamp)->toBe($payment->expires_at->timestamp);

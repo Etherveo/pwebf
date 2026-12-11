@@ -43,6 +43,11 @@ class MidtransPaymentAdapter implements PaymentAdapter
         $response = $this->request(fn () => Snap::createTransaction([
             'transaction_details' => ['order_id' => $externalId, 'gross_amount' => (int) $order->total_idr],
             'enabled_payments' => [$channel],
+            'callbacks' => [
+                'finish' => route('pembayaran.hasil', $payment),
+                'unfinish' => route('pesanan.bayar', $order),
+                'error' => route('pembayaran.show', $payment),
+            ],
             'expiry' => [
                 'start_time' => $payment->expires_at->copy()->subMinutes($duration)->format('Y-m-d H:i:s O'),
                 'unit' => 'minutes',
