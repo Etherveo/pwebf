@@ -24,6 +24,13 @@
     if (str_starts_with($waDigits, '0')) {
         $waDigits = '62'.substr($waDigits, 1);
     }
+    $storeWhatsappDisplay = (string) config('store.whatsapp_display', '');
+    if ($storeWhatsappDisplay === '' && $waDigits !== '') {
+        $waLocal = str_starts_with($waDigits, '62') ? '0'.substr($waDigits, 2) : $waDigits;
+        $storeWhatsappDisplay = preg_match('/^0\d{10,12}$/', $waLocal) === 1
+            ? substr($waLocal, 0, 4).'-'.substr($waLocal, 4, 4).'-'.substr($waLocal, 8)
+            : $waLocal;
+    }
 @endphp
 <body @class(['has-admin-sidebar' => $isAdminShell])>
 <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
@@ -189,7 +196,7 @@
                 <p class="site-footer-heading">Hubungi toko</p>
                 <div class="site-footer-links" aria-label="Kontak dan media sosial resmi">
                     @if ($waDigits !== '')
-                        <a class="site-footer-link is-wa" href="https://wa.me/{{ $waDigits }}" target="_blank" rel="noopener">WhatsApp {{ $storeWhatsapp }}</a>
+                        <a class="site-footer-link is-wa" href="https://wa.me/{{ $waDigits }}" target="_blank" rel="noopener">WhatsApp {{ $storeWhatsappDisplay }}</a>
                     @endif
                     @foreach (config('store.socials', []) as $social)
                         <a class="site-footer-link" href="{{ $social['url'] }}" target="_blank" rel="noopener">{{ $social['platform'] }} {{ $social['handle'] }}</a>

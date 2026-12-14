@@ -48,7 +48,7 @@ test('buyer can update profile with valid data and clear optional fields', funct
     $response = $this->actingAs($buyer, 'web')->put('/profil', [
         'name' => 'Budi Santoso',
         'username' => 'budisantoso',
-        'phone' => '081234567890',
+        'phone' => '082112345678',
         'gender' => 'laki-laki',
         'birthdate' => '1999-08-17',
     ]);
@@ -59,7 +59,7 @@ test('buyer can update profile with valid data and clear optional fields', funct
     $buyer->refresh();
     expect($buyer->name)->toBe('Budi Santoso');
     expect($buyer->username)->toBe('budisantoso');
-    expect($buyer->phone)->toBe('081234567890');
+    expect($buyer->phone)->toBe('082112345678');
     expect($buyer->gender)->toBe('laki-laki');
     expect($buyer->birthdate?->format('Y-m-d'))->toBe('1999-08-17');
 

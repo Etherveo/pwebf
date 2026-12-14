@@ -7,6 +7,13 @@
         if (str_starts_with($waDigits, '0')) {
             $waDigits = '62'.substr($waDigits, 1);
         }
+        $storeWhatsappDisplay = (string) config('store.whatsapp_display', '');
+        if ($storeWhatsappDisplay === '' && $waDigits !== '') {
+            $waLocal = str_starts_with($waDigits, '62') ? '0'.substr($waDigits, 2) : $waDigits;
+            $storeWhatsappDisplay = preg_match('/^0\d{10,12}$/', $waLocal) === 1
+                ? substr($waLocal, 0, 4).'-'.substr($waLocal, 4, 4).'-'.substr($waLocal, 8)
+                : $waLocal;
+        }
     @endphp
     <div class="shop-page">
         <header class="st-hero">
@@ -221,7 +228,7 @@
                 <p class="st-info-text">JNE REG, J&amp;T REG, SiCepat REG atau ambil langsung (Rp 0).</p>
                 @if ($waDigits !== '')
                     <p class="st-info-meta">
-                        <a class="st-wa-link" href="https://wa.me/{{ $waDigits }}" target="_blank" rel="noopener">WhatsApp {{ $storeWhatsapp }}</a>
+                        <a class="st-wa-link" href="https://wa.me/{{ $waDigits }}" target="_blank" rel="noopener">WhatsApp {{ $storeWhatsappDisplay }}</a>
                     </p>
                 @endif
             </div>

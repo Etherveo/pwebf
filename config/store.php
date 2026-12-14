@@ -2,6 +2,20 @@
 
 $storeName = env('STORE_NAME') ?: env('APP_NAME', 'Cloraamine');
 
+$rawWhatsapp = (string) env('STORE_WHATSAPP', '6281341406649');
+$whatsappDigits = preg_replace('/\D+/', '', $rawWhatsapp) ?? '';
+if (str_starts_with($whatsappDigits, '0')) {
+    $whatsappDigits = '62'.substr($whatsappDigits, 1);
+}
+if ($whatsappDigits === '') {
+    $whatsappDigits = '6281341406649';
+}
+$localWhatsapp = str_starts_with($whatsappDigits, '62') ? '0'.substr($whatsappDigits, 2) : $whatsappDigits;
+$defaultWhatsappDisplay = preg_match('/^0\d{10,12}$/', $localWhatsapp) === 1
+    ? substr($localWhatsapp, 0, 4).'-'.substr($localWhatsapp, 4, 4).'-'.substr($localWhatsapp, 8)
+    : $localWhatsapp;
+$whatsappDisplay = (string) (env('STORE_WHATSAPP_DISPLAY') ?: $defaultWhatsappDisplay);
+
 return [
     // Sumber kebenaran tunggal untuk nama merek di seluruh UI.
     // Ubah STORE_NAME / APP_NAME di .env atau ubah fallback 'Cloraamine' di sini.
@@ -25,8 +39,9 @@ return [
     'view_event_dedup_minutes' => (int) env('VIEW_EVENT_DEDUP_MINUTES', 30),
 
     // Kontak WhatsApp penjual, alamat & jam pengambilan di toko, dan media sosial resmi toko.
-    'whatsapp' => env('STORE_WHATSAPP', '6281341406649'),
-    'pickup_address' => env('STORE_PICKUP_ADDRESS', 'Konfirmasi titik lokasi pengambilan via WhatsApp 6281341406649'),
+    'whatsapp' => $whatsappDigits,
+    'whatsapp_display' => $whatsappDisplay,
+    'pickup_address' => env('STORE_PICKUP_ADDRESS', 'Konfirmasi titik lokasi pengambilan via WhatsApp '.$whatsappDisplay),
     'pickup_hours' => env('STORE_PICKUP_HOURS', 'Setiap hari 10.00–20.00 WITA'),
     'socials' => [
         [

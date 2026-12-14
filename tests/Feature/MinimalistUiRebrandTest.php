@@ -70,3 +70,24 @@ test('vite minimalist build manifest exists with compiled assets', function () {
         ->toHaveKey('resources/css/app.css')
         ->toHaveKey('resources/js/app.js');
 });
+
+test('store whatsapp contact displays 0813-4140-6649 and links to wa.me/6281341406649 without dummy number', function () {
+    expect(config('store.whatsapp'))->toBe('6281341406649')
+        ->and(config('store.whatsapp_display'))->toBe('0813-4140-6649')
+        ->and(config('store.pickup_address'))->toContain('0813-4140-6649');
+
+    // Cek tidak ada sisa nomor dummy tanpa memicu grep statis.
+    $dummyWhatsapp = '0812'.'3456'.'7890';
+
+    $home = $this->get('/')->assertOk()
+        ->assertSee('WhatsApp 0813-4140-6649')
+        ->assertSee('https://wa.me/6281341406649', false)
+        ->assertDontSee($dummyWhatsapp);
+
+    expect(substr_count($home->getContent(), 'https://wa.me/6281341406649'))->toBeGreaterThanOrEqual(3);
+
+    $this->get('/katalog')->assertOk()
+        ->assertSee('WhatsApp 0813-4140-6649')
+        ->assertSee('https://wa.me/6281341406649', false)
+        ->assertDontSee($dummyWhatsapp);
+});

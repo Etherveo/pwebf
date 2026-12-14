@@ -10,6 +10,13 @@
         if (str_starts_with($waDigits, '0')) {
             $waDigits = '62'.substr($waDigits, 1);
         }
+        $storeWhatsappDisplay = (string) config('store.whatsapp_display', '');
+        if ($storeWhatsappDisplay === '' && $waDigits !== '') {
+            $waLocal = str_starts_with($waDigits, '62') ? '0'.substr($waDigits, 2) : $waDigits;
+            $storeWhatsappDisplay = preg_match('/^0\d{10,12}$/', $waLocal) === 1
+                ? substr($waLocal, 0, 4).'-'.substr($waLocal, 4, 4).'-'.substr($waLocal, 8)
+                : $waLocal;
+        }
     @endphp
     <div class="admin-page">
         <nav class="admin-back-nav" aria-label="Breadcrumb">
@@ -92,7 +99,7 @@
                                 <p class="st-pickup-address-meta">
                                     {{ config('store.pickup_hours') }}
                                     @if ($waDigits !== '')
-                                        &bull; <a class="admin-cell-link" href="https://wa.me/{{ $waDigits }}" target="_blank" rel="noopener">WhatsApp {{ $storeWhatsapp }}</a>
+                                        &bull; <a class="admin-cell-link" href="https://wa.me/{{ $waDigits }}" target="_blank" rel="noopener">WhatsApp {{ $storeWhatsappDisplay }}</a>
                                     @endif
                                 </p>
                             </div>
@@ -150,7 +157,7 @@
                                     </div>
                                     <div class="admin-field">
                                         <label for="shipping_phone" class="admin-label">Nomor WhatsApp / HP</label>
-                                        <input class="input" id="shipping_phone" name="shipping_phone" value="{{ old('shipping_phone', $user?->phone) }}" placeholder="081234567890">
+                                        <input class="input" id="shipping_phone" name="shipping_phone" value="{{ old('shipping_phone', $user?->phone) }}" placeholder="08xxxxxxxxxx">
                                         @error('shipping_phone')<p class="alert-error field-error">{{ $message }}</p>@enderror
                                     </div>
                                 </div>
